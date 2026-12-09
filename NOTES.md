@@ -18,4 +18,5 @@ J’ai choisi de partir de la maquette Figma fournie (charte « Naturel »), en 
 ## Le JavaScript
 
 ## L’IA
-J’ai demandé à Claude de m’aider à résoudre mes problèmes d’export. Il m’a guidé étape par étape en me montrant où cliquer. J’ai suivi les étapes moi-même et j’ai créé deux commits dans mon dépôt.
+- J’ai demandé à Claude de m’aider à résoudre mes problèmes d’export. Il m’a guidé étape par étape en me montrant où cliquer. J’ai suivi les étapes moi-même et j’ai créé deux commits dans mon dépôt.
+- Accueil (index.html) : le HTML a été écrit par Claude (IA) à partir de ma maquette Figma et de CONTENU.md, en reprenant la structure du menu popover de mon R112 TP2. Je l'ai relu, j'ai vérifié les chemins des images WebP et les icônes, et je l'ai testé dans le navigateur. Ce qu'il me reste à faire moi-même : le valider au W3C et le comprendre assez pour l'expliquer à l'oral.

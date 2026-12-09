@@ -245,10 +245,13 @@ html:has(.menu:popover-open) {
   gap: var(--espace-8);
   min-height: var(--cible);
   padding: var(--espace-12) var(--espace-24);
+  border: 0;           /* utile quand .bouton est un <button> (filtres, 404) */
   border-radius: var(--pilule);
   background-color: var(--accent);
   color: var(--surface-principale);
+  font: inherit;       /* un <button> n'hérite pas de la police du site */
   font-weight: 700;
+  cursor: pointer;
   line-height: 1.2;
   text-decoration: none;
   transition: background-color var(--duree);
@@ -583,7 +586,7 @@ html:has(.menu:popover-open) {
   display: flex;
   flex-direction: column;
   gap: var(--espace-24);
-  padding: var(--espace-24) var(--marge) var(--espace-64);
+  padding: var(--espace-16) var(--marge) var(--espace-64); /* Figma : 16 en haut, 64 en bas */
 }
 
 /* --- Fil d'Ariane : Accueil › Cours › Petits grimpeurs --- */
@@ -594,18 +597,14 @@ html:has(.menu:popover-open) {
   padding: 0;
   list-style: none;
   font-size: var(--texte-14);
+  line-height: 1.45;
   color: var(--texte-secondaire);
 }
 
-/* Le séparateur « › » est décoratif : dessiné en CSS, pas dans le HTML */
+/* Le séparateur « / » est décoratif : dessiné en CSS, pas dans le HTML */
 .ariane__item + .ariane__item::before {
-  content: "›";
+  content: "/";
   margin-right: var(--espace-8);
-}
-
-.ariane__item[aria-current="page"] {
-  font-weight: 700;
-  color: var(--texte-principal);
 }
 
 /* --- Titre et chapeau de page --- */
@@ -619,7 +618,6 @@ html:has(.menu:popover-open) {
 .page__intro {
   font-size: var(--texte-20);
   line-height: 1.45;
-  color: var(--texte-secondaire);
 }
 
 /* --- Champs de formulaire (d'après le .field du R111 TP5) --- */
@@ -637,9 +635,9 @@ html:has(.menu:popover-open) {
 .champ__saisie {
   min-height: var(--cible);
   padding: var(--espace-12) var(--espace-16);
-  border: 2px solid var(--texte-secondaire);
-  border-radius: var(--espace-12);
-  background-color: #fff;
+  border: 1.5px solid var(--texte-secondaire); /* Figma : 1,5 px, contraste 6:1 sur le fond */
+  border-radius: var(--espace-8);
+  background-color: var(--surface-principale);
   color: var(--texte-principal);
   font: inherit; /* les champs n'héritent pas de la police par défaut */
 }
@@ -668,6 +666,46 @@ html:has(.menu:popover-open) {
   height: 24px;
   margin: 0;
   accent-color: var(--accent);
+}
+
+
+/* 5. Page « Les cours »
+   -------------------------------------------------------------------------- */
+
+/* --- Filtres (formulaire .filter du R111 TP5, en Flexbox) ---
+   DÉFI « NATUREL » : mêmes coins asymétriques que les cartes. */
+.filtres {
+  padding: var(--espace-16);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+}
+
+/* Le fieldset a une bordure et des marges par défaut : on les enlève */
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* float + width : la légende devient un élément normal du flex,
+   donc le gap s'applique aussi sous elle */
+.filtres__titre {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 700;
+}
+
+.filtres .bouton {
+  align-self: flex-start; /* le bouton garde sa largeur, il ne s'étire pas */
+}
+
+/* --- Nombre de cours --- */
+.compteur {
+  font-weight: 700;
 }
 
 

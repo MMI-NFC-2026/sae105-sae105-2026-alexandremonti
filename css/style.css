@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Dévers — feuille de style unique (SAÉ 105, charte « Naturel »)
+   Du général au particulier : 1. variables · 2. bases · 3. blocs
+   Pour l'instant : seulement ce qu'il faut pour la page d'accueil.
+   ========================================================================== */
+
+
+/* 1. Variables — relevées dans la maquette Figma, nommées par rôle (R111 TP5)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs */
+  --surface-principale: #f4f1e8;   /* fond beige de la page */
+  --surface-secondaire: #e4e7d4;   /* fond vert clair (section des cours) */
+  --surface-inverse: #233428;      /* fond vert foncé (témoignage, pied de page) */
+  --texte-principal: #1d2a20;
+  --texte-secondaire: #4f5b4c;
+  --texte-inverse: #d8e5c0;        /* aussi le fond des étiquettes */
+  --accent: #3b6637;               /* boutons */
+  --bordure-decorative: #c8ccb2;   /* contour des cartes, bas de l'en-tête */
+  --bordure-inverse: #f5ede3;      /* trait sur fond foncé */
+
+  /* Polices */
+  --police-titre: "Nunito", system-ui, sans-serif;
+  --police-texte: "Nunito Sans", system-ui, sans-serif;
+
+  /* Tailles de texte (Figma : 14 · 17 · 20 · 24 · 29 · 35 px) */
+  --texte-14: 0.875rem;
+  --texte-17: 1.0625rem;
+  --texte-20: 1.25rem;
+  --texte-24: 1.5rem;
+  --texte-29: 1.8125rem;
+  --texte-35: 2.1875rem;
+
+  /* Espacements (Figma : 4 · 8 · 12 · 16 · 24 · 40 · 64 px) */
+  --espace-4: 0.25rem;
+  --espace-8: 0.5rem;
+  --espace-12: 0.75rem;
+  --espace-16: 1rem;
+  --espace-24: 1.5rem;
+  --espace-40: 2.5rem;
+  --espace-64: 4rem;
+
+  /* Marges sur les côtés : 24 px sur mobile, puis le contenu reste
+     centré et ne dépasse pas 40rem (640 px) sur grand écran */
+  --marge: max(var(--espace-24), (100% - 40rem) / 2);
+
+  --cible: 48px;    /* hauteur des boutons (minimum conseillé : 44 px) */
+  --pilule: 999px;  /* rayon des formes en pilule */
+  --duree: 0.3s;
+}
+
+
+/* 2. Bases
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--texte-17);
+  line-height: 1.55;
+  color: var(--texte-principal);
+  background-color: var(--surface-principale);
+  overflow-wrap: break-word; /* zoom 200 % : un mot trop long se coupe au lieu de déborder */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Les espaces entre les blocs sont gérés par gap (Flexbox) : on enlève les marges */
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Contour bien visible au clavier (R111 TP5) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Les icônes Lucide ne rétrécissent jamais dans un conteneur flex */
+.icone {
+  flex-shrink: 0;
+}
+
+
+/* 3. Blocs — dans l'ordre de la page
+   -------------------------------------------------------------------------- */
+
+/* --- En-tête --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  padding-inline: var(--marge);
+  border-bottom: 1px solid var(--bordure-decorative);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--texte-20);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+/* Bouton menu et bouton fermer : carré de 48 px, sans fond ni bordure */
+.burger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--cible);
+  height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pilule);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Dans l'en-tête, le bouton menu se décale de 12 px vers la droite :
+   l'icône s'aligne alors à 24 px du bord, comme dans la maquette */
+.header .burger {
+  margin-right: calc(-1 * var(--espace-12));
+}
+
+.burger:hover {
+  background-color: var(--surface-secondaire);
+}
+
+/* --- Menu popover plein écran (R112 TP2) --- */
+.menu {
+  width: 100%;
+  height: 100%;
+  padding: var(--espace-8) var(--espace-12) var(--espace-40) var(--espace-24);
+  border: 0;
+  background-color: var(--surface-principale);
+  color: var(--texte-principal);
+
+  /* Transparent par défaut, apparition en 400 ms (R112 TP2) */
+  opacity: 0;
+  transition: 400ms allow-discrete;
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-40);
+  opacity: 1;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* Empêche la page de défiler quand le menu est ouvert (R112 TP2) */
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+
+/* Le bouton fermer reste en haut à droite */
+.menu__close {
+  align-self: flex-end;
+}
+
+/* La croix tourne de 90° quand on passe la souris dessus
+   (ou qu'on l'atteint au clavier avec Tab), et revient quand on part.
+   La transition est sur le bouton lui-même : elle joue dans les deux sens. */
+.burger--close {
+  transition: transform 400ms;
+}
+
+.burger--close:hover,
+.burger--close:focus-visible {
+  transform: rotate(90deg);
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: 0;
+  list-style: none;
+}
+
+.menu__link {
+  font-family: var(--police-titre);
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+/* --- Étiquette (pilule vert pâle) --- */
+.etiquette {
+  align-self: flex-start; /* ne s'étire pas sur toute la largeur dans un conteneur flex */
+  padding: var(--espace-4) var(--espace-12);
+  border-radius: var(--pilule);
+  background-color: var(--texte-inverse);
+  font-size: var(--texte-14);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* --- Boutons-liens en pilule --- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--cible);
+  padding: var(--espace-12) var(--espace-24);
+  border-radius: var(--pilule);
+  background-color: var(--accent);
+  color: var(--surface-principale);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--duree);
+}
+
+.bouton:hover {
+  background-color: var(--texte-principal);
+  text-decoration: none;
+}
+
+/* Variante à contour (« Les 6 cours ») */
+.bouton--secondaire {
+  border: 2px solid var(--texte-principal);
+  background-color: transparent;
+  color: var(--texte-principal);
+}
+
+.bouton--secondaire:hover {
+  background-color: var(--texte-principal);
+  color: var(--surface-principale);
+}
+
+/* --- Accroche --- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-40) var(--marge) var(--espace-64);
+}
+
+.hero__titre {
+  font-size: var(--texte-35);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__texte {
+  font-size: var(--texte-20);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* DÉFI « NATUREL » : l'image en arche.
+   Haut très arrondi (156 px = moitié de 312 px, la largeur de l'image
+   dans la maquette), bas presque droit (8 px). */
+.hero__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;  /* 312 × 208 dans la maquette */
+  object-fit: cover;    /* la photo remplit la forme sans être déformée */
+  border-radius: 156px 156px 8px 8px;
+}
+
+/* --- Séparateurs ondulés (SVG en ligne) ---
+   background-color = couleur de la section du dessus,
+   color = couleur de la vague (celle de la section du dessous),
+   reprise dans le SVG grâce à fill="currentColor". */
+.vague {
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+
+.vague--vers-secondaire {
+  background-color: var(--surface-principale);
+  color: var(--surface-secondaire);
+}
+
+.vague--vers-principale {
+  background-color: var(--surface-secondaire);
+  color: var(--surface-principale);
+}
+
+.vague--vers-inverse {
+  background-color: var(--surface-principale);
+  color: var(--surface-inverse);
+}
+
+.vague--sortie-inverse {
+  background-color: var(--surface-inverse);
+  color: var(--surface-principale);
+}
+
+/* --- Sections --- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-64) var(--marge);
+}
+
+/* Section « Adhérer » : éléments plus rapprochés (16 px dans la maquette) */
+.section--serree {
+  gap: var(--espace-16);
+}
+
+.section--secondaire {
+  background-color: var(--surface-secondaire);
+}
+
+.section__titre {
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* --- Cartes des cours (comme les « work » du R111, avec Flexbox) --- */
+.cartes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: 0;
+  list-style: none;
+}
+
+/* DÉFI « NATUREL » : coins asymétriques.
+   Ordre : haut-gauche, haut-droite, bas-droite, bas-gauche.
+   Deux coins très arrondis (32 px) en diagonale, deux presque droits (4 px). */
+.carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* l'image suit les coins arrondis */
+  border: 1px solid var(--bordure-decorative);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-principale);
+}
+
+.carte__image {
+  width: 100%;
+  height: 176px;
+  object-fit: cover;
+}
+
+.carte__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  padding: var(--espace-16) var(--espace-16) var(--espace-24);
+}
+
+.carte__titre {
+  font-size: var(--texte-20);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.carte__titre a {
+  text-decoration: none;
+}
+
+.carte__titre a:hover {
+  text-decoration: underline;
+}
+
+/* Lignes « horloge » et « groupe » : icône + texte côte à côte */
+.carte__info {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Étapes « Votre première séance » ---
+   On garde la vraie liste numérotée (ol) mais on dessine nous-mêmes
+   les numéros avec un compteur CSS, pour les avoir gros et verts. */
+.etapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;          /* le compteur repart à 0 */
+}
+
+.etape {
+  display: flex;
+  gap: var(--espace-16);
+  counter-increment: etape;      /* +1 à chaque étape */
+}
+
+.etape::before {
+  content: counter(etape);       /* affiche 1, 2, 3 */
+  flex-shrink: 0;
+  width: 32px;
+  font-family: var(--police-titre);
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.etape__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.etape__titre {
+  font-size: var(--texte-20);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.etape__texte {
+  color: var(--texte-secondaire);
+}
+
+/* --- Témoignage (fond vert foncé) --- */
+.temoignage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-64) var(--marge);
+  background-color: var(--surface-inverse);
+  color: var(--surface-principale);
+}
+
+.temoignage__citation {
+  font-family: var(--police-titre);
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.temoignage__auteur {
+  font-weight: 700;
+  color: var(--texte-inverse);
+}
+
+/* --- Pied de page --- */
+.pied {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-64) var(--marge) var(--espace-40);
+  background-color: var(--surface-inverse);
+  color: var(--surface-principale);
+}
+
+.pied__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pied__adresse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  font-style: normal; /* address est en italique par défaut */
+}
+
+.pied__lieu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.pied__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+.pied__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+}
+
+.pied__contact a,
+.pied__liens a {
+  text-decoration: none;
+}
+
+.pied__contact a:hover,
+.pied__liens a:hover {
+  text-decoration: underline;
+}
+
+/* Le trait clair au-dessus des liens */
+.pied__nav {
+  padding-top: var(--espace-24);
+  border-top: 1px solid var(--bordure-inverse);
+}
+
+.pied__liens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque lien fait au moins 44 px de haut : facile à toucher au doigt */
+.pied__liens a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pied__copyright {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-inverse);
+}
+
+
+/* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .bouton {
+    transition: none;
+  }
+
+  .burger--close {
+    transition: none;
+  }
+}

@@ -882,6 +882,70 @@ html:has(.menu:popover-open) {
 }
 
 
+/* 7. Page « Contact »
+   -------------------------------------------------------------------------- */
+
+/* --- Formulaire (le .contact-form du R111 TP5, en Flexbox) --- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* Zone de message : 132 px de haut comme dans Figma,
+   et on ne peut l'agrandir qu'en hauteur (pas casser la mise en page) */
+textarea.champ__saisie {
+  min-height: 132px;
+  resize: vertical;
+}
+
+/* Texte de consentement : plus petit et gris, comme dans la maquette */
+.champ--case label {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Nous trouver --- */
+.trouver {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  font-style: normal; /* address est en italique par défaut */
+}
+
+.coordonnees__ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-8);
+}
+
+/* L'icône (16 px) se centre sur la première ligne de texte (26 px) */
+.coordonnees__ligne .icone {
+  margin-top: 5px;
+}
+
+/* Emplacement du plan d'accès (en attendant l'image) :
+   DÉFI « NATUREL » : coins asymétriques, comme dans Figma */
+.plan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  padding: var(--espace-24);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+  font-size: var(--texte-14);
+  text-align: center;
+}
+
+
 /* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

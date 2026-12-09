@@ -931,18 +931,24 @@ textarea.champ__saisie {
   margin-top: 5px;
 }
 
-/* Emplacement du plan d'accès (en attendant l'image) :
-   DÉFI « NATUREL » : coins asymétriques, comme dans Figma */
+/* --- Plan d'accès : image + légende --- */
 .plan {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 200px;
-  padding: var(--espace-24);
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* DÉFI « NATUREL » : coins asymétriques, comme dans Figma */
+.plan__image {
+  width: 100%;
+  height: auto;
   border-radius: 32px 4px 32px 4px;
-  background-color: var(--surface-secondaire);
+}
+
+.plan__legende {
   font-size: var(--texte-14);
-  text-align: center;
+  line-height: 1.45;
+  color: var(--texte-secondaire);
 }
 
 

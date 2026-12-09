@@ -1060,6 +1060,35 @@ textarea.champ__saisie {
 }
 
 
+/* 9. Page « Mentions légales » (page « pauvre » : du texte seulement)
+   -------------------------------------------------------------------------- */
+
+/* Chaque rubrique : titre + paragraphes espacés de 12 px (Figma) */
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Même style que les h2 des sections (Titre/2 dans Figma) */
+.legal__titre {
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Liste des crédits photo : petites puces, un peu en retrait */
+.legal__credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  padding-left: var(--espace-24);
+  font-size: var(--texte-14);
+  line-height: 1.45;
+}
+
+
 /* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

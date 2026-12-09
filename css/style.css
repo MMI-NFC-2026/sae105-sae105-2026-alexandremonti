@@ -709,6 +709,179 @@ html:has(.menu:popover-open) {
 }
 
 
+/* 6. Fiches cours (petits-grimpeurs.html, technique-lecture-bloc.html)
+   -------------------------------------------------------------------------- */
+
+/* Dans Figma, les blocs d'une fiche sont espacés de 40 px (24 px sur les autres pages) */
+.fiche {
+  gap: var(--espace-40);
+}
+
+.fiche__entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+.fiche .page__intro {
+  color: var(--texte-secondaire);
+}
+
+/* --- Photo + légende --- */
+.fiche__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* DÉFI « NATUREL » : la même arche que l'image de l'accueil */
+.fiche__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 156px 156px 8px 8px;
+}
+
+.fiche__legende {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Infos pratiques : liste dl (comme le .project-meta du R111 TP5) ---
+   DÉFI « NATUREL » : coins asymétriques, comme les cartes */
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: var(--espace-24);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+  font-weight: 700;
+}
+
+.infos__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.infos__terme {
+  font-size: var(--texte-14);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--texte-secondaire);
+}
+
+.infos__valeur {
+  margin: 0; /* le dd a une marge à gauche par défaut */
+}
+
+/* --- Accordéon (R112 TP4) : details + summary --- */
+.accordeon {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--bordure-decorative);
+}
+
+.accordeon__bloc {
+  border-bottom: 1px solid var(--bordure-decorative);
+}
+
+/* Le summary devient une ligne Flexbox : titre à gauche, signe à droite.
+   display: flex enlève aussi le petit triangle par défaut */
+.accordeon__titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-16);
+  min-height: var(--cible);
+  padding-block: var(--espace-16);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Safari garde son triangle : on le cache aussi */
+.accordeon__titre::-webkit-details-marker {
+  display: none;
+}
+
+.accordeon__titre h2 {
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Signe « + » dessiné en CSS : il tourne en « × » quand le bloc est ouvert */
+.accordeon__titre::after {
+  content: "+";
+  flex-shrink: 0;
+  font-family: var(--police-titre);
+  font-size: var(--texte-29);
+  line-height: 1;
+  transition: transform var(--duree);
+}
+
+.accordeon__bloc[open] .accordeon__titre::after {
+  transform: rotate(45deg);
+}
+
+/* Le summary se prend au clavier (Tab) : contour visible comme les liens */
+.accordeon__titre:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Contenu du bloc ouvert */
+.accordeon__bloc > :not(summary) {
+  padding-bottom: var(--espace-24);
+}
+
+/* --- Liste à coches --- */
+.coches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding-left: 0;
+  list-style: none;
+}
+
+.coches__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+
+/* --- Galerie « En images » et « Un autre cours ? » --- */
+.galerie,
+.autre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+
+.galerie__liste {
+  display: flex;
+  gap: var(--espace-8);
+  padding: 0;
+  list-style: none;
+}
+
+.galerie__liste li {
+  flex: 1; /* les deux photos se partagent la largeur */
+}
+
+/* DÉFI « NATUREL » : petites arches (76 px = moitié de 152 px) */
+.galerie__image {
+  width: 100%;
+  height: 152px;
+  object-fit: cover;
+  border-radius: 76px 76px 8px 8px;
+}
+
+
 /* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -717,7 +890,8 @@ html:has(.menu:popover-open) {
     transition: none;
   }
 
-  .burger--close {
+  .burger--close,
+  .accordeon__titre::after {
     transition: none;
   }
 }

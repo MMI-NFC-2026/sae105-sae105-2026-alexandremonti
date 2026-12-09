@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (accents, espaces insécables du CONTENU.md) -->
+    <meta charset="utf-8">
+    <!-- Le site s'adapte à la largeur de l'écran (maquette mobile 360 px) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mentions légales — Dévers</title>
+    <meta name="description" content="Mentions légales du site de Dévers, salle d’escalade associative à Grand-Charmont : éditeur, hébergement, données personnelles et crédits.">
+
+    <!-- Polices de la charte : Nunito (titres) et Nunito Sans (texte), depuis Google Fonts.
+         Plus tard : fichiers woff2 locaux avec @font-face, comme au R111 TP5. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+
+    <!-- Une seule feuille de style pour tout le site -->
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+
+  <body>
+    <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
+    <header class="header">
+      <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
+      <a class="logo" href="index.html">
+        <!-- SVG décoratif : aria-hidden, c'est le texte « Dévers » qui donne le nom du lien -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        </svg>
+        Dévers
+      </a>
+
+      <!-- Bouton menu : ouvre le popover « menu » sans JavaScript (R112 TP2) -->
+      <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
+        <!-- Icône Lucide « menu » -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Le menu : un popover plein écran (R112 TP2) -->
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <!-- Bouton de fermeture : autofocus pour le clavier (R112 TP2) -->
+        <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
+          <!-- Icône Lucide « x » -->
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="cours.html">Les cours</a></li>
+          <li class="menu__item"><a class="menu__link" href="l-association.html">L’association</a></li>
+          <li class="menu__item"><a class="menu__link" href="contact.html">Contact</a></li>
+          <li class="menu__item"><a class="menu__link" href="mentions-legales.html" aria-current="page">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <main>
+      <!-- Page « pauvre » : du texte seulement. Elle prouve que le gabarit tient sans image. -->
+      <div class="page">
+        <!-- Fil d'Ariane : une nav nommée, avec une liste ordonnée (on va du général au particulier).
+             La page courante n'est pas un lien et porte aria-current="page". -->
+        <nav class="ariane" aria-label="Fil d’Ariane">
+          <ol class="ariane__liste">
+            <li class="ariane__item"><a href="index.html">Accueil</a></li>
+            <li class="ariane__item" aria-current="page">Mentions légales</li>
+          </ol>
+        </nav>
+
+        <h1 class="page__titre">Mentions légales</h1>
+
+        <!-- Chaque rubrique est une partie titrée → section + h2 -->
+        <section class="legal">
+          <h2 class="legal__titre">Éditeur du site</h2>
+          <p>Association Dévers, loi 1901, 18 rue de la Halle, 25200 Grand-Charmont. Directeur de la publication : Hugo Tisserand.</p>
+        </section>
+
+        <section class="legal">
+          <h2 class="legal__titre">Hébergement</h2>
+          <!-- À VÉRIFIER : si ton site est publié avec GitHub Pages, l'hébergeur est GitHub.
+               Sinon, remplace par l'hébergeur réel. -->
+          <p>GitHub Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis (service GitHub Pages).</p>
+        </section>
+
+        <section class="legal">
+          <h2 class="legal__titre">Données personnelles</h2>
+          <p>Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>.</p>
+        </section>
+
+        <section class="legal">
+          <h2 class="legal__titre">Crédits</h2>
+          <p>Site réalisé par Alexandre Monti, étudiant en BUT MMI, dans le cadre d’une SAÉ — client fictif.</p>
+          <!-- Les crédits des photos (CREDITS.md) : une liste, une ligne par photo -->
+          <p>Photographies :</p>
+          <ul class="legal__credits">
+              <li>Accroche : photo de <a href="https://unsplash.com/@ynsplt?utm_source=sae105_kit&amp;utm_medium=referral">Yns Plt</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Petits grimpeurs : photo de <a href="https://unsplash.com/@silverkblack?utm_source=sae105_kit&amp;utm_medium=referral">Vitaly Gariev</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Ados en bloc : photo de <a href="https://unsplash.com/@silverkblack?utm_source=sae105_kit&amp;utm_medium=referral">Vitaly Gariev</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Premiers pas adultes : photo de <a href="https://unsplash.com/@betaboulders?utm_source=sae105_kit&amp;utm_medium=referral">Beta Boulders</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Technique et lecture de bloc : photo de <a href="https://unsplash.com/@nathan_cima?utm_source=sae105_kit&amp;utm_medium=referral">Nathan Cima</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Entraînement compétition : photo de <a href="https://unsplash.com/@alightproduction_by_sabrinawendl?utm_source=sae105_kit&amp;utm_medium=referral">Sabrina Wendl</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Grimpe en famille : photo de <a href="https://unsplash.com/@silverkblack?utm_source=sae105_kit&amp;utm_medium=referral">Vitaly Gariev</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Galerie des petits grimpeurs, photo 1 : photo de <a href="https://unsplash.com/@nathan_cima?utm_source=sae105_kit&amp;utm_medium=referral">Nathan Cima</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Galerie des petits grimpeurs, photo 2 : photo de <a href="https://unsplash.com/@xokvictor?utm_source=sae105_kit&amp;utm_medium=referral">Viktor Bystrov</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Galerie technique et lecture de bloc, photo 1 : photo de <a href="https://unsplash.com/@nathan_cima?utm_source=sae105_kit&amp;utm_medium=referral">Nathan Cima</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+              <li>Galerie technique et lecture de bloc, photo 2 : photo de <a href="https://unsplash.com/@tofanteo?utm_source=sae105_kit&amp;utm_medium=referral">Tofan Teodor</a> sur <a href="https://unsplash.com/?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          </ul>
+          <!-- À COMPLÉTER quand la vidéo de la page L'association sera choisie sur Pexels -->
+          <p>Vidéo : [auteur, Pexels].</p>
+          <p>Polices : Nunito et Nunito Sans (licence SIL Open Font License), via Google Fonts.</p>
+          <p>Icônes : <a href="https://lucide.dev/">Lucide</a> (licence ISC).</p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Dernière vague, juste avant le pied de page vert foncé -->
+    <svg class="vague vague--vers-inverse" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 C60 0 120 28 180 14 S300 0 360 14 V28 H0 Z" fill="currentColor"/>
+    </svg>
+
+    <!-- ================= PIED DE PAGE (le même sur toutes les pages) ================= -->
+    <footer class="pied">
+      <p class="pied__logo">
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        </svg>
+        Dévers
+      </p>
+
+      <!-- address : les coordonnées de l'association -->
+      <address class="pied__adresse">
+        <div class="pied__lieu">
+          <p><strong>Salle d’escalade associative</strong></p>
+          <p>18 rue de la Halle, 25200 Grand-Charmont</p>
+          <p>du lundi au vendredi, 17 h – 22 h · samedi et dimanche, 10 h – 19 h</p>
+        </div>
+        <div class="pied__contacts">
+          <p class="pied__contact">
+            <!-- Icône Lucide « mail » -->
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>
+          </p>
+          <p class="pied__contact">
+            <!-- Icône Lucide « phone » -->
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+33353010077">03 53 01 00 77</a>
+          </p>
+        </div>
+      </address>
+
+      <!-- Deuxième navigation : un nom différent du menu pour les lecteurs d'écran -->
+      <nav class="pied__nav" aria-label="Liens du pied de page">
+        <ul class="pied__liens">
+          <li><a href="cours.html">Les cours</a></li>
+          <li><a href="l-association.html">L’association</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html" aria-current="page">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied__copyright">© 2027 Dévers — association loi 1901</p>
+    </footer>
+  </body>
+</html>

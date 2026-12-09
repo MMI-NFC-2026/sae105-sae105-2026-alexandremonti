@@ -946,6 +946,120 @@ textarea.champ__saisie {
 }
 
 
+/* 8. Page « L'association »
+   -------------------------------------------------------------------------- */
+
+/* --- Vidéo (figure + video, comme work.html du R111 TP5) --- */
+.video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* DÉFI « NATUREL » : coins asymétriques.
+   aspect-ratio garde le format 16/9 sur tous les écrans */
+.video__lecteur {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+}
+
+.video__legende {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Sections de la page : titre + contenu espacés de 24 px --- */
+.histoire,
+.equipe,
+.partenaires {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* --- Citation (même structure que le témoignage de l'accueil) ---
+   DÉFI « NATUREL » : coins asymétriques */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  padding: var(--espace-24);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+}
+
+.citation__texte {
+  font-family: var(--police-titre);
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.citation__auteur {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- L'équipe --- */
+.equipe__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: 0;
+  list-style: none;
+}
+
+.membre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.membre__nom {
+  font-weight: 700;
+}
+
+.membre__role {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Partenaires : 2 par ligne --- */
+.partenaires__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+  padding: 0;
+  list-style: none;
+}
+
+/* calc : la moitié de la largeur, moins la moitié du gap (12 / 2 = 6 px).
+   DÉFI « NATUREL » : coins asymétriques */
+.partenaire {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 calc(50% - 6px);
+  min-height: 72px;
+  padding: var(--espace-8) var(--espace-12);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+  text-align: center;
+}
+
+
 /* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

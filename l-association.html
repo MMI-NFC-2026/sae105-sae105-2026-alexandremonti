@@ -73,16 +73,16 @@
              controls : on peut mettre en pause ; preload="none" : rien n'est chargé avant le clic ;
              pas d'autoplay : la vidéo ne démarre pas seule (annotation de la maquette).
              Ajout : track = les sous-titres en français (fichier .vtt).
-             À COMPLÉTER : télécharger la vidéo sur Pexels (« bouldering gym climbing »),
-             l'enregistrer en medias/seance-de-bloc.mp4 et écrire medias/seance-de-bloc.vtt -->
+             Vidéo Pexels (« bouldering gym climbing ») réduite en 1280 px de large, sans son (4,4 Mo au lieu de 157 Mo).
+             poster = une image tirée de la vidéo, affichée avant la lecture. -->
         <figure class="video">
-          <video class="video__lecteur" controls preload="none" poster="medias/accroche.webp" width="1280" height="720">
+          <video class="video__lecteur" controls preload="none" poster="medias/seance-de-bloc.webp" width="1280" height="676">
             <source src="medias/seance-de-bloc.mp4" type="video/mp4">
             <track kind="captions" src="medias/seance-de-bloc.vtt" srclang="fr" label="Français" default>
             <!-- Texte affiché seulement si le navigateur ne lit pas la vidéo -->
             <p>Votre navigateur ne lit pas la vidéo. <a href="medias/seance-de-bloc.mp4">Télécharger la vidéo</a>.</p>
           </video>
-          <figcaption class="video__legende">Une séance de bloc — 1 min 10, sous-titrée</figcaption>
+          <figcaption class="video__legende">Une séance d’escalade — 1 min 14, sous-titrée</figcaption>
         </figure>
 
         <section class="histoire">

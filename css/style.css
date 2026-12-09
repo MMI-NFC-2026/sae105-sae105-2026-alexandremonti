@@ -1,7 +1,6 @@
 /* ==========================================================================
    Dévers — feuille de style unique (SAÉ 105, charte « Naturel »)
-   Du général au particulier : 1. variables · 2. bases · 3. blocs
-   Pour l'instant : seulement ce qu'il faut pour la page d'accueil.
+   Du général au particulier : 1. variables · 2. bases · 3. blocs · 4. pages intérieures
    ========================================================================== */
 
 
@@ -563,6 +562,112 @@ html:has(.menu:popover-open) {
   font-size: var(--texte-14);
   line-height: 1.45;
   color: var(--texte-inverse);
+}
+
+
+/* 4. Styles communs aux pages intérieures (étape 3)
+   -------------------------------------------------------------------------- */
+
+/* --- Page courante : soulignée dans le menu et le pied de page ---
+   aria-current="page" sert au lecteur d'écran ET de sélecteur CSS :
+   le repère visuel et l'information accessible restent toujours ensemble. */
+.menu__link[aria-current="page"],
+.pied__liens a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* --- Conteneur des pages intérieures (même colonne que l'accueil) --- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-24) var(--marge) var(--espace-64);
+}
+
+/* --- Fil d'Ariane : Accueil › Cours › Petits grimpeurs --- */
+.ariane__liste {
+  display: flex;
+  flex-wrap: wrap;  /* passe à la ligne au zoom 200 % */
+  gap: var(--espace-8);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texte-14);
+  color: var(--texte-secondaire);
+}
+
+/* Le séparateur « › » est décoratif : dessiné en CSS, pas dans le HTML */
+.ariane__item + .ariane__item::before {
+  content: "›";
+  margin-right: var(--espace-8);
+}
+
+.ariane__item[aria-current="page"] {
+  font-weight: 700;
+  color: var(--texte-principal);
+}
+
+/* --- Titre et chapeau de page --- */
+.page__titre {
+  font-size: var(--texte-35);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em; /* -2 % dans Figma */
+}
+
+.page__intro {
+  font-size: var(--texte-20);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Champs de formulaire (d'après le .field du R111 TP5) --- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.champ__label {
+  font-weight: 700;
+}
+
+/* Hauteur 48 px (cible tactile) et bordure contrastée (au moins 3:1 sur le fond) */
+.champ__saisie {
+  min-height: var(--cible);
+  padding: var(--espace-12) var(--espace-16);
+  border: 2px solid var(--texte-secondaire);
+  border-radius: var(--espace-12);
+  background-color: #fff;
+  color: var(--texte-principal);
+  font: inherit; /* les champs n'héritent pas de la police par défaut */
+}
+
+.champ__saisie:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.champ__aide {
+  font-size: var(--texte-14);
+  color: var(--texte-secondaire);
+}
+
+/* Variante case à cocher : la case à gauche, le texte à droite */
+.champ--case {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+
+.champ--case input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 

@@ -1059,6 +1059,13 @@ textarea.champ__saisie {
   text-align: center;
 }
 
+/* Le logo ne dépasse jamais de sa case */
+.partenaire img {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+}
+
 
 /* 9. Page « Mentions légales » (page « pauvre » : du texte seulement)
    -------------------------------------------------------------------------- */

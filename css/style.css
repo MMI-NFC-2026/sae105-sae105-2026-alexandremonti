@@ -1089,6 +1089,69 @@ textarea.champ__saisie {
 }
 
 
+/* 10. Page 404
+   -------------------------------------------------------------------------- */
+
+/* Modificateur BEM de .page : 40 px en haut au lieu de 16 (Figma) */
+.page--erreur {
+  padding-top: var(--espace-40);
+}
+
+.erreur__entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Sur-titre vert « Erreur 404 » (même texte que les étiquettes, sans le fond) */
+.surtitre {
+  font-size: var(--texte-14);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* Ici le texte est en taille normale (17 px), pas en chapeau de 20 px */
+.page--erreur .page__intro {
+  font-size: var(--texte-17);
+  line-height: 1.55;
+}
+
+/* --- Formulaire de recherche --- */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* La loupe est posée DANS le champ :
+   le span est le repère (relative), l'icône est placée dessus (absolute) */
+.recherche__saisie {
+  position: relative;
+  display: block;
+}
+
+.recherche__saisie .icone {
+  position: absolute;
+  top: 50%;
+  left: var(--espace-12);
+  transform: translateY(-50%); /* centrée en hauteur */
+  pointer-events: none;        /* un clic sur la loupe va quand même dans le champ */
+}
+
+/* Place pour la loupe : 12 + 24 + 8 = 44 px à gauche */
+.recherche__saisie .champ__saisie {
+  width: 100%;
+  padding-left: 44px;
+}
+
+.recherche__saisie .champ__saisie::placeholder {
+  font-size: var(--texte-14);
+  color: var(--texte-secondaire);
+}
+
+
 /* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

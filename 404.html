@@ -59,7 +59,7 @@
     <main>
       <!-- Page 404 : affichée quand l'adresse demandée n'existe pas.
            Pas de meta description : cette page n'a pas à apparaître dans les moteurs de recherche. -->
-      <div class="page">
+      <div class="page page--erreur">
         <nav class="ariane" aria-label="Fil d’Ariane">
           <ol class="ariane__liste">
             <li class="ariane__item"><a href="index.html">Accueil</a></li>
@@ -68,9 +68,12 @@
         </nav>
 
         <!-- Le petit sur-titre vert « Erreur 404 » est au-dessus du titre, mais c'est le h1 qui compte -->
-        <p class="surtitre">Erreur 404</p>
-        <h1 class="page__titre">Page introuvable</h1>
-        <p class="page__intro">Cette page a peut-être changé d’adresse. Recherchez un cours, une information sur la salle ou revenez à l’accueil.</p>
+        <!-- Sur-titre + titre + texte regroupés : 12 px entre eux dans Figma -->
+        <div class="erreur__entete">
+          <p class="surtitre">Erreur 404</p>
+          <h1 class="page__titre">Page introuvable</h1>
+          <p class="page__intro">Cette page a peut-être changé d’adresse. Recherchez un cours, une information sur la salle ou revenez à l’accueil.</p>
+        </div>
 
         <!-- RECHERCHE : role="search" annonce un formulaire de recherche aux lecteurs d'écran.
              type="search" : clavier avec une touche « Rechercher » sur mobile.

@@ -19,6 +19,7 @@ Contour visible au clavier (:focus-visible) sur les liens, boutons, champs et l'
 
 ## Le poids des pages
 Photos converties en WebP (1280 px max, qualité 75) : 1 Mo pour les 11 photos au lieu de 4,3 Mo en JPG (l'accroche passe de 365 Ko à 64 Ko). width et height sur chaque image, et loading="lazy" sauf pour l'image d'accroche. Vidéo d'origine en 4K de 157 Mo (trop lourde pour GitHub, limite 100 Mo) réduite à 4,4 Mo en 1280 px, avec preload="none". Plan d'accès en WebP : 17 Ko au lieu de 69 Ko. CSS : 27 Ko, JS : 0,6 Ko.
+Jeudi, j'ai supprimé les JPG d'origine du dossier medias : seuls les WebP sont utilisés, donc medias passe de 9,8 Mo à 5,5 Mo (les JPG restent dans l'historique Git).
 
 ## Le JavaScript
 js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans JS, le script ferme seulement les autres blocs quand on en ouvre un. J'ai ajouté un if (accordeon) pour que le script ne plante pas sur les pages sans accordéon. Le menu n'a pas besoin de JS (popover du R112 TP2). Le carrousel des cours de l'accueil reprend mon R112 TP3 : en CSS, la liste défile de côté (flex, overflow-x et scroll-snap), et en JS, les boutons Précédent / Suivant la font défiler d'une carte avec scrollBy(). J'ai amélioré le code du TP : la largeur d'une carte est calculée au moment du clic (et pas une seule fois au chargement), le défilement n'est pas animé si la personne a demandé moins d'animations (prefers-reduced-motion), et les boutons sont grisés au début et à la fin avec aria-disabled (et pas disabled, qui ferait perdre le focus clavier). Les boutons ont l'attribut hidden dans le HTML et c'est le JS qui les affiche : sans JS, on peut quand même faire glisser les cartes. J'ai aussi corrigé les coquilles du TP (« 16px0 », « 1pxsolid »). Les filtres de cours.html marchent aussi en JS : chaque carte a des attributs data-public et data-niveau, le script cache (hidden) les cartes qui ne correspondent pas et met à jour le compteur (aria-live, pour que le lecteur d'écran l'annonce) ; sans JS, le formulaire recharge simplement la page.
@@ -39,6 +40,7 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 - Claude a codé le carrousel de l'accueil à partir de mon R112 TP3, puis l'a reporté dans Figma, ainsi que l'accordéon des fiches, les logos des partenaires, l'image de la vidéo et le plan d'accès.
 - Les commentaires dans le code (le texte gris que le navigateur ignore : `/* … */` en CSS, `<!-- … -->` en HTML, `//` en JavaScript) m'ont beaucoup aidé : ils expliquent ce que fait chaque ligne et d'où elle vient (quel TP), et grâce à eux je comprends beaucoup mieux mon code.
 - Jeudi, j'ai demandé à Claude de relire tout le site et la maquette. Il a trouvé une contradiction (séance d'essai « offerte » sur l'accueil mais à 10 € dans la demande de la cliente), le « baudrier » qui n'a pas de sens en salle de bloc, les crochets [À compléter] restés dans les mentions légales de Figma et des filtres qui ne filtraient rien. Je lui ai demandé de tout corriger, dans le site et dans Figma.
+- Ensuite, Claude a fait une 2e relecture puis une dernière vérification. Il a ajouté les filtres des cours en CSS avec `:has()` (ils marchent sans JavaScript), le favicon, le lien « Aller au contenu », les 2 cartes qui manquaient sur la page Cours de Figma et la description de la page 404. Il a aussi supprimé les JPG à ma demande. J'ai choisi de garder la vidéo actuelle, même si elle montre de l'escalade encordée, et j'ai validé les 8 pages au W3C moi-même.
 
 ## À faire
 
@@ -70,3 +72,4 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 - [x] Défi de la charte sur au moins une page, et vérifier son piège d’accessibilité (contour de focus coupé par overflow: hidden ou clip-path).
 - [x] Carrousel de l’accueil (R112 TP3), en corrigeant les coquilles « 16px0 » et « 1pxsolid ».
 - [x] Remplir les rubriques encore vides de ces notes (HTML, CSS, défi, accessibilité, poids, JavaScript).
+- [x] Dernière vérification : les 8 pages sont valides au W3C (envoi par fichier, car le dépôt est privé), JPG supprimés, meta description ajoutée à la page 404.

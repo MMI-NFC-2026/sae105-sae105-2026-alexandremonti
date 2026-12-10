@@ -21,7 +21,7 @@ Contour visible au clavier (:focus-visible) sur les liens, boutons, champs et l'
 Photos converties en WebP (1280 px max, qualité 75) : 1 Mo pour les 11 photos au lieu de 4,3 Mo en JPG (l'accroche passe de 365 Ko à 64 Ko). width et height sur chaque image, et loading="lazy" sauf pour l'image d'accroche. Vidéo d'origine en 4K de 157 Mo (trop lourde pour GitHub, limite 100 Mo) réduite à 4,4 Mo en 1280 px, avec preload="none". Plan d'accès en WebP : 17 Ko au lieu de 69 Ko. CSS : 27 Ko, JS : 0,6 Ko.
 
 ## Le JavaScript
-js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans JS, le script ferme seulement les autres blocs quand on en ouvre un. J'ai ajouté un if (accordeon) pour que le script ne plante pas sur les pages sans accordéon. Le menu n'a pas besoin de JS (popover du R112 TP2). Le carrousel (R112 TP3) sera ajouté jeudi.
+js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans JS, le script ferme seulement les autres blocs quand on en ouvre un. J'ai ajouté un if (accordeon) pour que le script ne plante pas sur les pages sans accordéon. Le menu n'a pas besoin de JS (popover du R112 TP2). Le carrousel des cours de l'accueil reprend mon R112 TP3 : en CSS, la liste défile de côté (flex, overflow-x et scroll-snap), et en JS, les boutons Précédent / Suivant la font défiler d'une carte avec scrollBy(). J'ai amélioré le code du TP : la largeur d'une carte est calculée au moment du clic (et pas une seule fois au chargement), le défilement n'est pas animé si la personne a demandé moins d'animations (prefers-reduced-motion), et les boutons sont grisés au début et à la fin avec aria-disabled (et pas disabled, qui ferait perdre le focus clavier). Les boutons ont l'attribut hidden dans le HTML et c'est le JS qui les affiche : sans JS, on peut quand même faire glisser les cartes. J'ai aussi corrigé les coquilles du TP (« 16px0 », « 1pxsolid »).
 
 ## L’IA
 - J’ai demandé à Claude de m’aider à résoudre mes problèmes d’export. Il m’a montré où cliquer à chaque étape. J’ai fait les manipulations et créé moi-même mes deux premiers commits.
@@ -34,6 +34,10 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 - Claude a écrit le CSS des pages intérieures d’après les valeurs de Figma. J’ai testé la navigation au clavier, passé le CSS au validateur W3C et fait moi-même les commits page par page.
 - J’ai choisi la vidéo sur Pexels. Je l'ai compressée avec FFmpeg, a écrit les sous-titres et a ajouté le fichier volumineux à `.gitignore`.
 - Claude a dessiné les logos des partenaires en SVG à partir de la maquette. Pour le plan d’accès, j’ai fait la capture OpenStreetMap et il l’a intégrée avec un `alt`, une légende et le crédit.
+- Jeudi matin, pour le ticket n° 2 (demande de Sarah Lopez), j'ai ajouté dans Figma les champs Âge, Jour souhaité et « A déjà grimpé » (boutons radio), puis le texte sur la séance d'essai. J'ai validé chaque étape avec Claude, puis il a codé la même chose dans contact.html (input number, select, fieldset + legend). J'ai fait le commit « closes #2 ».
+- Claude a vérifié le piège d'accessibilité du défi sur les 8 pages (focus, espacement du texte, vagues décoratives) : il n'y avait rien à corriger.
+- Claude a codé le carrousel de l'accueil à partir de mon R112 TP3, puis l'a reporté dans Figma, ainsi que l'accordéon des fiches, les logos des partenaires, l'image de la vidéo et le plan d'accès.
+- Les commentaires dans le code (le texte gris que le navigateur ignore : `/* … */` en CSS, `<!-- … -->` en HTML, `//` en JavaScript) m'ont beaucoup aidé : ils expliquent ce que fait chaque ligne et d'où elle vient (quel TP), et grâce à eux je comprends beaucoup mieux mon code.
 
 ## À faire
 
@@ -47,8 +51,8 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 - [ ] Compléter l’URL du site dans README.md dès la première mise en ligne.
 
 ### Maquette Figma (elle reste la référence jusqu’au rendu)
-- [ ] Ajouter l’accordéon (« Ce qu’ils vont apprendre » / « À apporter ») sur les deux fiches de cours.
-- [ ] Reporter dans Figma toute autre modification faite dans le site.
+- [x] Ajouter l’accordéon (« Ce qu’ils vont apprendre » / « À apporter ») sur les deux fiches de cours.
+- [x] Reporter dans Figma toute autre modification faite dans le site.
 
 ### CSS (mercredi après-midi)
 - [x] Remettre css/style.css (version de l’accueil) et le commiter.
@@ -58,5 +62,5 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 ### Jeudi matin
 - [x] Traiter la demande du client (ticket n° 2 sur mon dépôt) dans la maquette ET dans le site ; écrire « closes #2 » dans le message du commit.
 - [x] Défi de la charte sur au moins une page, et vérifier son piège d’accessibilité (contour de focus coupé par overflow: hidden ou clip-path).
-- [ ] Carrousel de l’accueil (R112 TP3), en corrigeant les coquilles « 16px0 » et « 1pxsolid ».
+- [x] Carrousel de l’accueil (R112 TP3), en corrigeant les coquilles « 16px0 » et « 1pxsolid ».
 - [x] Remplir les rubriques encore vides de ces notes (HTML, CSS, défi, accessibilité, poids, JavaScript).

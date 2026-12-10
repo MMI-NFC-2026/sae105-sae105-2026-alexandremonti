@@ -54,6 +54,7 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 ### Limites connues (pas de serveur)
 - [ ] Le formulaire de contact et la recherche de la page 404 ont action="#" : sans serveur, ils n'envoient rien. À brancher sur un service (par exemple Formspree) si le site est utilisé pour de vrai.
 - [ ] Faire confirmer à la cliente : la séance d'essai à 10 € (l'accueil disait « offerte ») et le baudrier retiré de son texte (inutile en bloc).
+- [ ] La vidéo de la page L'association montre de l'escalade encordée et non du bloc, faute de vidéo libre de droits adaptée. La légende (« Une séance d’escalade ») et les sous-titres décrivent bien ce qu'on voit, donc le texte reste juste. À remplacer si je trouve une vraie vidéo de bloc.
 
 ### Maquette Figma (elle reste la référence jusqu’au rendu)
 - [x] Ajouter l’accordéon (« Ce qu’ils vont apprendre » / « À apporter ») sur les deux fiches de cours.

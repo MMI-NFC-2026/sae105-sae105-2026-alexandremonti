@@ -368,6 +368,57 @@ html:has(.menu:popover-open) {
   list-style: none;
 }
 
+/* --- Carrousel des cours de l'accueil (repris de mon R112 TP3) ---
+   Comme .carousel__container du TP : les cartes côte à côte en flex,
+   défilement horizontal, et chaque carte « s'aimante » au bord (scroll-snap). */
+.cartes--carrousel {
+  flex-direction: row;
+  overflow-x: auto;                /* TP3 : scroll ; auto = barre seulement si besoin */
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--espace-16); /* place pour la barre de défilement */
+}
+
+/* Chaque carte prend 85 % de la largeur : on voit le bord de la suivante,
+   ça montre qu'il y a d'autres cartes à faire glisser */
+.cartes--carrousel > li {
+  display: flex;            /* toutes les cartes ont la même hauteur */
+  flex: 0 0 85%;            /* TP3 : flex: 1 0 70% */
+  scroll-snap-align: start;
+}
+
+.cartes--carrousel .carte {
+  flex: 1;
+}
+
+/* Boutons Précédent / Suivant : un à gauche, un à droite (comme dans Figma).
+   Le TP3 avait « margin: 16px0 » (coquille) : ici l'espace vient du gap de la section. */
+.carrousel__commandes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-8);
+}
+
+/* Boutons un peu plus étroits que .bouton : 16 px sur les côtés, comme dans Figma */
+.carrousel__bouton {
+  padding-inline: var(--espace-16);
+}
+
+/* Sans cette règle, display: flex l'emporterait sur l'attribut hidden */
+.carrousel__commandes[hidden] {
+  display: none;
+}
+
+/* Bouton grisé quand on est déjà au début ou à la fin */
+.carrousel__bouton[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.carrousel__bouton[aria-disabled="true"]:hover {
+  background-color: transparent;
+  color: var(--texte-principal);
+}
+
 /* DÉFI « NATUREL » : coins asymétriques.
    Ordre : haut-gauche, haut-droite, bas-droite, bas-gauche.
    Deux coins très arrondis (32 px) en diagonale, deux presque droits (4 px). */
@@ -1216,5 +1267,10 @@ textarea.champ__saisie {
   .burger--close,
   .accordeon__titre::after {
     transition: none;
+  }
+
+  /* Le carrousel saute directement à la carte, sans glisser */
+  .cartes--carrousel {
+    scroll-behavior: auto;
   }
 }

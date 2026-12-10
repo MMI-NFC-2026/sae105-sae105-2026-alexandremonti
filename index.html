@@ -16,6 +16,9 @@
 
     <!-- Une seule feuille de style pour tout le site -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- defer : le script s'exécute une fois la page lue (carrousel, R112 TP3) -->
+    <script src="js/script.js" defer></script>
   </head>
 
   <body>
@@ -87,8 +90,12 @@
         <h2 class="section__titre">Les cours de la saison</h2>
         <p>De septembre à juin, hors vacances scolaires. La séance d’essai est offerte.</p>
 
-        <!-- Liste de cartes : ul > li > article + h3 (comme les « work » du R111) -->
-        <ul class="cartes">
+        <!-- Liste de cartes : ul > li > article + h3 (comme les « work » du R111).
+             CARROUSEL (repris de mon R112 TP3) : la liste défile de côté (CSS),
+             les boutons Précédent / Suivant la font défiler d'une carte (JS).
+             Sans JS, on peut quand même faire glisser les cartes au doigt ou avec Tab.
+             aria-label : le lecteur d'écran annonce le nom de la zone qui défile. -->
+        <ul class="cartes cartes--carrousel" id="carrousel-cours" aria-label="Cours de la saison">
           <li>
             <article class="carte">
               <!-- alt vide : le titre de la carte dit déjà tout -->
@@ -157,8 +164,25 @@
             </article>
           </li>
         </ul>
-        <!-- Les boutons « Précédent / Suivant » de la maquette arriveront avec le JavaScript (R112 TP3) :
-             sans JS ils ne serviraient à rien, donc on ne les met pas encore. -->
+        <!-- Boutons du carrousel (dessinés dans Figma : « Commandes du carrousel »).
+             hidden : cachés par défaut, c'est le JS qui les affiche
+             (sans JS ils ne serviraient à rien).
+             aria-controls : indique quelle liste les boutons font défiler. -->
+        <div class="carrousel__commandes" hidden>
+          <button class="bouton bouton--secondaire carrousel__bouton carrousel__bouton--precedent" type="button" aria-controls="carrousel-cours">
+            <!-- Icône Lucide « arrow-left » -->
+            <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+            </svg>
+            Précédent
+          </button>
+          <button class="bouton bouton--secondaire carrousel__bouton carrousel__bouton--suivant" type="button" aria-controls="carrousel-cours">
+            Suivant
+            <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
 
         <p>
           <a class="bouton bouton--secondaire" href="cours.html">

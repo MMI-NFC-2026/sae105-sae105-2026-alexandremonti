@@ -105,6 +105,45 @@
             </select>
           </p>
 
+          <!-- DEMANDE CLIENTE (issue #2) : 3 champs facultatifs (pas de required),
+               ajoutés aussi dans la maquette Figma -->
+
+          <!-- Âge : type="number" → clavier numérique sur mobile ;
+               min et max → le navigateur refuse un âge hors limites -->
+          <p class="champ">
+            <label class="champ__label" for="contact-age">Âge de la personne qui grimpe (facultatif)</label>
+            <input class="champ__saisie" id="contact-age" name="age" type="number" min="4" max="99" aria-describedby="aide-age">
+            <span class="champ__aide" id="aide-age">De 4 à 99 ans</span>
+          </p>
+
+          <!-- Jour souhaité : même principe que la liste Objet -->
+          <p class="champ">
+            <label class="champ__label" for="contact-jour">Jour souhaité (facultatif)</label>
+            <select class="champ__saisie" id="contact-jour" name="jour">
+              <option value="">Pas de préférence</option>
+              <option value="mercredi">Mercredi</option>
+              <option value="samedi">Samedi</option>
+              <option value="dimanche">Dimanche</option>
+            </select>
+          </p>
+
+          <!-- A déjà grimpé : boutons radio regroupés dans un fieldset.
+               La legend est lue avant « Oui » / « Non » par le lecteur d'écran.
+               Même name → on ne peut cocher qu'un seul des deux. -->
+          <fieldset class="champ champ--radios">
+            <legend class="champ__label">A déjà grimpé ? (facultatif)</legend>
+            <p class="radios">
+              <span class="radio">
+                <input id="contact-deja-oui" name="deja_grimpe" type="radio" value="oui">
+                <label for="contact-deja-oui">Oui</label>
+              </span>
+              <span class="radio">
+                <input id="contact-deja-non" name="deja_grimpe" type="radio" value="non">
+                <label for="contact-deja-non">Non</label>
+              </span>
+            </p>
+          </fieldset>
+
           <p class="champ">
             <label class="champ__label" for="contact-message">Message</label>
             <textarea class="champ__saisie" id="contact-message" name="message" rows="5" required></textarea>
@@ -125,6 +164,10 @@
             </button>
           </p>
         </form>
+
+        <!-- DEMANDE CLIENTE (issue #2) : infos sur la séance d'essai, sous le formulaire.
+             &nbsp; = espace insécable : pas de retour à la ligne dans « 1 h 30 », « 10 € », avant « : » -->
+        <p class="essai">La séance d’essai dure 1&nbsp;h&nbsp;30, chaussons et baudrier fournis&nbsp;: venez en tenue de sport. Elle coûte 10&nbsp;€, déduits de l’adhésion si vous vous inscrivez.</p>
 
         <!-- NOUS TROUVER : les coordonnées de l'association → address, en liste icône + texte -->
         <section class="trouver">

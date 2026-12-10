@@ -906,6 +906,46 @@ textarea.champ__saisie {
   color: var(--texte-secondaire);
 }
 
+/* --- Demande cliente (issue #2) : boutons radio « A déjà grimpé » --- */
+/* fieldset et legend ont une bordure, des marges et un padding par défaut : on les retire */
+.champ--radios {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.champ--radios legend {
+  padding: 0;
+  margin-bottom: var(--espace-8); /* le gap ne s'applique pas à la legend */
+}
+
+/* Oui et Non côte à côte, 32 px d'écart comme dans Figma */
+.radios {
+  display: flex;
+  gap: 2rem;
+}
+
+/* Chaque choix fait 48 px de haut : cible tactile facile à toucher */
+.radio {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  min-height: var(--cible);
+}
+
+/* Rond de 24 px, couleur d'accent quand il est coché (comme la case de consentement) */
+.radio input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* --- Texte sur la séance d'essai, sous le formulaire --- */
+.essai {
+  line-height: 1.45;
+}
+
 /* --- Nous trouver --- */
 .trouver {
   display: flex;

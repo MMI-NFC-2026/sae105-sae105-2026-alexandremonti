@@ -16,9 +16,16 @@
 
     <!-- Une seule feuille de style pour tout le site -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
   </head>
 
   <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
     <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
     <header class="header">
       <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
@@ -57,7 +64,7 @@
     </header>
 
     <!-- ================= CONTENU PRINCIPAL ================= -->
-    <main>
+    <main id="contenu">
       <!-- Page « pauvre » : du texte seulement. Elle prouve que le gabarit tient sans image. -->
       <div class="page">
         <!-- Fil d'Ariane : une nav nommée, avec une liste ordonnée (on va du général au particulier).
@@ -87,6 +94,8 @@
         <section class="legal">
           <h2 class="legal__titre">Données personnelles</h2>
           <p>Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>.</p>
+          <!-- Les polices viennent des serveurs de Google : il faut le dire (RGPD) -->
+          <p>Les polices du site sont chargées depuis Google Fonts : votre navigateur transmet votre adresse IP aux serveurs de Google pour les afficher.</p>
         </section>
 
         <section class="legal">

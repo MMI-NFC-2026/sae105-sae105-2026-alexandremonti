@@ -16,9 +16,16 @@
 
     <!-- Une seule feuille de style pour tout le site -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
   </head>
 
   <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
     <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
     <header class="header">
       <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
@@ -57,7 +64,7 @@
     </header>
 
     <!-- ================= CONTENU PRINCIPAL ================= -->
-    <main>
+    <main id="contenu">
       <div class="page">
         <nav class="ariane" aria-label="Fil d’Ariane">
           <ol class="ariane__liste">
@@ -166,8 +173,10 @@
         </form>
 
         <!-- DEMANDE CLIENTE (issue #2) : infos sur la séance d'essai, sous le formulaire.
+             « baudrier » retiré du texte de la cliente : en bloc, on grimpe sans corde ni baudrier
+             (au-dessus de tapis). À confirmer avec la cliente.
              &nbsp; = espace insécable : pas de retour à la ligne dans « 1 h 30 », « 10 € », avant « : » -->
-        <p class="essai">La séance d’essai dure 1&nbsp;h&nbsp;30, chaussons et baudrier fournis&nbsp;: venez en tenue de sport. Elle coûte 10&nbsp;€, déduits de l’adhésion si vous vous inscrivez.</p>
+        <p class="essai">La séance d’essai dure 1&nbsp;h&nbsp;30, chaussons fournis&nbsp;: venez en tenue de sport. Elle coûte 10&nbsp;€, déduits de l’adhésion si vous vous inscrivez.</p>
 
         <!-- NOUS TROUVER : les coordonnées de l'association → address, en liste icône + texte -->
         <section class="trouver">

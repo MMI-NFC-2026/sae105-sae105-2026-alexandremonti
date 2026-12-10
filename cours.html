@@ -16,9 +16,19 @@
 
     <!-- Une seule feuille de style pour tout le site -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
+
+    <!-- defer : le script s'exécute une fois la page lue (filtres des cours) -->
+    <script src="js/script.js" defer></script>
   </head>
 
   <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
     <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
     <header class="header">
       <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
@@ -57,7 +67,7 @@
     </header>
 
     <!-- ================= CONTENU PRINCIPAL ================= -->
-    <main>
+    <main id="contenu">
       <div class="page">
         <!-- Fil d'Ariane (même code que les mentions légales) -->
         <nav class="ariane" aria-label="Fil d’Ariane">
@@ -111,13 +121,16 @@
           </fieldset>
         </form>
 
-        <p class="compteur">6 cours cette saison</p>
+        <!-- aria-live="polite" : le lecteur d'écran annonce le nouveau nombre après un filtrage -->
+        <p class="compteur" aria-live="polite">6 cours cette saison</p>
 
         <!-- Les 6 cartes : mêmes cartes que l'accueil (ul > li > article).
              Ici le titre de la page est le h1, donc les titres des cartes sont des h2.
-             Seuls 2 cours ont une fiche dans la maquette : les 4 autres n'ont pas de lien. -->
+             Seuls 2 cours ont une fiche dans la maquette : les 4 autres n'ont pas de lien.
+             data-public / data-niveau : les infos que le JS lit pour filtrer
+             (« ados adultes » : le cours compétition est ouvert dès 14 ans). -->
         <ul class="cartes">
-          <li>
+          <li class="cartes__item" data-public="enfants" data-niveau="decouverte">
             <article class="carte">
               <img class="carte__image" src="medias/item-1-petits-grimpeurs.webp" alt="" width="1280" height="720">
               <div class="carte__contenu">
@@ -138,7 +151,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li class="cartes__item" data-public="ados" data-niveau="progression">
             <article class="carte">
               <img class="carte__image" src="medias/item-2-ados-en-bloc.webp" alt="" width="1280" height="720" loading="lazy">
               <div class="carte__contenu">
@@ -159,7 +172,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li class="cartes__item" data-public="adultes" data-niveau="decouverte">
             <article class="carte">
               <img class="carte__image" src="medias/item-3-premiers-pas-adultes.webp" alt="" width="1280" height="853" loading="lazy">
               <div class="carte__contenu">
@@ -180,7 +193,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li class="cartes__item" data-public="adultes" data-niveau="progression">
             <article class="carte">
               <img class="carte__image" src="medias/item-4-technique-et-lecture-de-bloc.webp" alt="" width="1280" height="853" loading="lazy">
               <div class="carte__contenu">
@@ -201,7 +214,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li class="cartes__item" data-public="ados adultes" data-niveau="perfectionnement">
             <article class="carte">
               <img class="carte__image" src="medias/item-5-entrainement-competition.webp" alt="" width="1280" height="853" loading="lazy">
               <div class="carte__contenu">
@@ -222,7 +235,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li class="cartes__item" data-public="familles" data-niveau="decouverte">
             <article class="carte">
               <img class="carte__image" src="medias/item-6-grimpe-en-famille.webp" alt="" width="1280" height="720" loading="lazy">
               <div class="carte__contenu">

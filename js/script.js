@@ -64,3 +64,59 @@ if (carrousel) {
   carrousel.addEventListener("scroll", mettreAJourBoutons);
   mettreAJourBoutons();
 }
+
+
+// *** FILTRES DES COURS *** (page cours.html)
+// Sans JS, c'est le CSS (:has) qui cache les cartes dès qu'on change une liste.
+// Le JS ajoute : le compteur à jour, et le filtrage sans recharger la page.
+const filtres = document.querySelector(".filtres");
+
+if (filtres) {
+  const cartes = document.querySelectorAll(".cartes__item");
+  const compteur = document.querySelector(".compteur");
+  const listePublic = document.querySelector("#public");
+  const listeNiveau = document.querySelector("#niveau");
+
+  function filtrer() {
+    const publicChoisi = listePublic.value;
+    const niveauChoisi = listeNiveau.value;
+    let nombre = 0;
+
+    cartes.forEach((carte) => {
+      // data-public peut contenir plusieurs mots (« ados adultes ») : split(" ") en fait une liste
+      const bonPublic = publicChoisi === "tous" || carte.dataset.public.split(" ").includes(publicChoisi);
+      const bonNiveau = niveauChoisi === "tous" || carte.dataset.niveau === niveauChoisi;
+      const visible = bonPublic && bonNiveau;
+      carte.hidden = !visible; // hidden : la carte disparaît (et le lecteur d'écran ne la lit plus)
+      if (visible) {
+        nombre++;
+      }
+    });
+
+    // Le compteur s'adapte : « 1 cours », « 3 cours », ou aucun
+    if (nombre === 0) {
+      compteur.textContent = "Aucun cours ne correspond à ces choix.";
+    } else {
+      compteur.textContent = nombre + " cours cette saison";
+    }
+  }
+
+  // Au clic sur « Filtrer » : on filtre au lieu de recharger la page,
+  // et on met les choix dans l'adresse (pour pouvoir partager le lien)
+  filtres.addEventListener("submit", (event) => {
+    event.preventDefault();
+    filtrer();
+    const choix = new URLSearchParams(new FormData(filtres));
+    history.replaceState(null, "", "?" + choix.toString());
+  });
+
+  // Le CSS filtre déjà dès qu'on change une liste (:has) : le JS met le compteur à jour en même temps
+  listePublic.addEventListener("change", filtrer);
+  listeNiveau.addEventListener("change", filtrer);
+
+  // Si l'adresse contient déjà des choix (cours.html?public=enfants…), on les applique
+  const adresse = new URLSearchParams(window.location.search);
+  if (adresse.has("public")) listePublic.value = adresse.get("public");
+  if (adresse.has("niveau")) listeNiveau.value = adresse.get("niveau");
+  filtrer();
+}

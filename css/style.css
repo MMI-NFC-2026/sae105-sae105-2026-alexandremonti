@@ -106,6 +106,25 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
+/* Lien d'évitement « Aller au contenu » : hors de l'écran,
+   il redescend quand on l'atteint avec Tab (focus) */
+.evitement {
+  position: absolute;
+  top: var(--espace-8);
+  left: var(--espace-8);
+  z-index: 10;
+  padding: var(--espace-12) var(--espace-16);
+  border-radius: var(--espace-8);
+  background-color: var(--texte-principal);
+  color: var(--surface-principale);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.evitement:focus {
+  transform: translateY(0);
+}
+
 /* Les icônes Lucide ne rétrécissent jamais dans un conteneur flex */
 .icone {
   flex-shrink: 0;
@@ -759,6 +778,19 @@ html:has(.menu:popover-open) {
   font-weight: 700;
 }
 
+/* Filtres SANS JavaScript (annotation de la maquette) : :has() regarde
+   quelle option est choisie, et on cache les cartes qui ne correspondent pas.
+   [data-public~="enfants"] = l'attribut contient le mot « enfants ». */
+main:has(#public option[value="enfants"]:checked) .cartes__item:not([data-public~="enfants"]),
+main:has(#public option[value="ados"]:checked) .cartes__item:not([data-public~="ados"]),
+main:has(#public option[value="adultes"]:checked) .cartes__item:not([data-public~="adultes"]),
+main:has(#public option[value="familles"]:checked) .cartes__item:not([data-public~="familles"]),
+main:has(#niveau option[value="decouverte"]:checked) .cartes__item:not([data-niveau="decouverte"]),
+main:has(#niveau option[value="progression"]:checked) .cartes__item:not([data-niveau="progression"]),
+main:has(#niveau option[value="perfectionnement"]:checked) .cartes__item:not([data-niveau="perfectionnement"]) {
+  display: none;
+}
+
 
 /* 6. Fiches cours (petits-grimpeurs.html, technique-lecture-bloc.html)
    -------------------------------------------------------------------------- */
@@ -1059,8 +1091,8 @@ textarea.champ__saisie {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  /* Plus d'aspect-ratio 16/9 ni d'object-fit : la vidéo est en 1280 × 676,
+     on garde ses vraies proportions (width/height du HTML) pour ne rien couper */
   border-radius: 32px 4px 32px 4px;
   background-color: var(--surface-secondaire);
 }

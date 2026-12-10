@@ -16,11 +16,18 @@
 
     <!-- Une seule feuille de style pour tout le site -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
     <!-- JavaScript de l'accordéon (R112 TP4). defer : il attend que le HTML soit lu -->
     <script src="js/script.js" defer></script>
   </head>
 
   <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
     <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
     <header class="header">
       <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
@@ -59,7 +66,7 @@
     </header>
 
     <!-- ================= CONTENU PRINCIPAL ================= -->
-    <main>
+    <main id="contenu">
       <!-- Fiche d'un cours : même gabarit pour petits-grimpeurs.html et technique-lecture-bloc.html,
            seul le contenu change (inspiré de la page de détail work.html du R111 TP5) -->
       <div class="page fiche">

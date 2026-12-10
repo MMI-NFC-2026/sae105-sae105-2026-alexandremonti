@@ -15,9 +15,16 @@
 
     <!-- Une seule feuille de style pour tout le site -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
   </head>
 
   <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
     <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
     <header class="header">
       <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
@@ -56,7 +63,7 @@
     </header>
 
     <!-- ================= CONTENU PRINCIPAL ================= -->
-    <main>
+    <main id="contenu">
       <!-- Page 404 : affichée quand l'adresse demandée n'existe pas.
            Pas de meta description : cette page n'a pas à apparaître dans les moteurs de recherche. -->
       <div class="page page--erreur">

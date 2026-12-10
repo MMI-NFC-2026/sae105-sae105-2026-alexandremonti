@@ -12,7 +12,7 @@ Les 8 pages (accueil, cours, 2 fiches, l'association, contact, mentions légales
 Une seule feuille style.css, du général au particulier : variables (couleurs nommées par rôle, tailles en rem, espacements), bases, puis un bloc par composant et par page. Classes BEM en français (carte__titre, bouton--secondaire, page--erreur). Mise en page en Flexbox avec gap au lieu des marges. J'ai vérifié chaque page à 360 px à côté de la maquette Figma, puis fait un commit par page. Ce que j'ai retenu : changer une seule variable (--accent) change tous les boutons ; un modificateur BEM ne marche jamais seul, il complète la classe de base ; les balises address (italique) et fieldset (bordure) ont des styles par défaut qu'il faut enlever. Erreur corrigée : pour les vagues, j'avais inversé background-color (section du dessus) et color (section du dessous).
 
 ## Le défi de ma charte
-Charte « Naturel », défi des formes organiques : image d'accroche et photo des fiches en arche (border-radius 156px 156px 8px 8px), petites arches dans la galerie (76 px), coins asymétriques 32/4 px sur les cartes, les filtres, les infos pratiques, la citation, les partenaires, la vidéo et le plan, et vagues SVG entre les sections (fill="currentColor"). À vérifier jeudi : le piège d'accessibilité caché dans ce défi.
+Charte « Naturel », défi des formes organiques : image d'accroche et photo des fiches en arche (border-radius 156px 156px 8px 8px), petites arches dans la galerie (76 px), coins asymétriques 32/4 px sur les cartes, les filtres, les infos pratiques, la citation, les partenaires, la vidéo et le plan, et vagues SVG entre les sections (fill="currentColor"). Jeudi, j'ai vérifié le piège d'accessibilité de ce défi sur les 8 pages à 360 px : le contour de focus n'est pas coupé par overflow: hidden (dans les cartes, le padding de 16 px laisse la place au contour), aucun texte n'est coupé ni ne déborde quand on agrandit l'interligne et l'espacement des lettres (critère WCAG 1.4.12), et les vagues SVG sont décoratives donc en aria-hidden="true". Je n'utilise pas clip-path, donc rien n'est rogné.
 
 ## L’accessibilité
 Contour visible au clavier (:focus-visible) sur les liens, boutons, champs et l'accordéon. Cibles de 48 px minimum (boutons, champs, menu). Bordure des champs bien contrastée. Page courante soulignée dans le menu, pas seulement en couleur. overflow-wrap: break-word pour le zoom 200 %. prefers-reduced-motion coupe les animations. Icônes décoratives en aria-hidden, logos des partenaires avec alt = leur nom. Vidéo sans lecture automatique, avec des sous-titres .vtt qui disent qu'elle est sans son et décrivent l'action.
@@ -56,7 +56,7 @@ js/script.js reprend l'accordéon de mon R112 TP4 : details/summary marche sans 
 - [x] Page courante du menu soulignée (aria-current="page"), pas seulement par la couleur.
 
 ### Jeudi matin
-- [ ] Traiter la demande du client (issue n° 1) dans la maquette ET dans le site ; écrire « closes #1 » dans le message du commit.
-- [ ] Défi de la charte sur au moins une page, et vérifier son piège d’accessibilité (contour de focus coupé par overflow: hidden ou clip-path).
+- [x] Traiter la demande du client (ticket n° 2 sur mon dépôt) dans la maquette ET dans le site ; écrire « closes #2 » dans le message du commit.
+- [x] Défi de la charte sur au moins une page, et vérifier son piège d’accessibilité (contour de focus coupé par overflow: hidden ou clip-path).
 - [ ] Carrousel de l’accueil (R112 TP3), en corrigeant les coquilles « 16px0 » et « 1pxsolid ».
 - [x] Remplir les rubriques encore vides de ces notes (HTML, CSS, défi, accessibilité, poids, JavaScript).

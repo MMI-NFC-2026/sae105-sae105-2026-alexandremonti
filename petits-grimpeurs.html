@@ -20,7 +20,9 @@
     <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
     <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
     <!-- JavaScript de l'accordéon (R112 TP4). defer : il attend que le HTML soit lu -->
-    <script src="js/script.js" defer></script>
+    <script src="src/js/script.js" defer></script>
+    <!-- Visionneuse des photos (ticket n° 3) : son code est dans src/js/, comme demandé par l'agence -->
+    <script src="src/js/visionneuse.js" defer></script>
   </head>
 
   <body>
@@ -87,7 +89,12 @@
 
         <!-- Photo avec légende → figure + figcaption (comme au R111 TP5) -->
         <figure class="fiche__figure">
-          <img class="fiche__image" src="medias/item-1-petits-grimpeurs.webp" alt="Un enfant sur un mur d’escalade aux prises colorées" width="1280" height="720">
+          <!-- Ticket n° 3 : la photo devient un lien vers elle-même en grand.
+               Sans JS, le lien ouvre simplement l'image ; avec JS, elle s'ouvre dans la visionneuse. -->
+          <a class="visionneuse__lien" href="medias/item-1-petits-grimpeurs.webp">
+            <img class="fiche__image" src="medias/item-1-petits-grimpeurs.webp" alt="Un enfant sur un mur d’escalade aux prises colorées" width="1280" height="720">
+            <span class="cache-visuel"> (ouvrir en grand)</span>
+          </a>
           <figcaption class="fiche__legende">Les petits grimpeurs sur le mur des débutants.</figcaption>
         </figure>
 
@@ -111,7 +118,7 @@
         </p>
 
         <!-- ACCORDÉON (R112 TP4) : details + summary s'ouvrent et se ferment sans JS.
-             Le JS de js/script.js ferme les autres blocs quand on en ouvre un.
+             Le JS de src/js/script.js ferme les autres blocs quand on en ouvre un.
              Pas dans la maquette d'origine : ajouté à la demande d'Alexandre, à reporter dans Figma. -->
         <div class="accordeon">
           <details class="accordeon__bloc" open>
@@ -149,12 +156,22 @@
           </details>
         </div>
 
-        <!-- Galerie : deux photos, une liste d'images -->
+        <!-- Galerie : deux photos, une liste d'images (chacune s'ouvre en grand, ticket n° 3) -->
         <section class="galerie">
           <h2 class="section__titre">En images</h2>
           <ul class="galerie__liste">
-          <li><img class="galerie__image" src="medias/fiche-1-galerie-1.webp" alt="Gros plan sur un mur de bloc gris, avec de grands volumes jaunes anguleux entourés de prises multicolores." width="1280" height="853" loading="lazy"></li>
-          <li><img class="galerie__image" src="medias/fiche-1-galerie-2.webp" alt="Un grimpeur encordé progresse près du sommet d’un mur orange et rouge, tandis qu’une personne l’assure depuis le sol." width="853" height="1280" loading="lazy"></li>
+          <li>
+            <a class="visionneuse__lien" href="medias/fiche-1-galerie-1.webp">
+              <img class="galerie__image" src="medias/fiche-1-galerie-1.webp" alt="Gros plan sur un mur de bloc gris, avec de grands volumes jaunes anguleux entourés de prises multicolores." width="1280" height="853" loading="lazy">
+              <span class="cache-visuel"> (ouvrir en grand)</span>
+            </a>
+          </li>
+          <li>
+            <a class="visionneuse__lien" href="medias/fiche-1-galerie-2.webp">
+              <img class="galerie__image" src="medias/fiche-1-galerie-2.webp" alt="Un grimpeur encordé progresse près du sommet d’un mur orange et rouge, tandis qu’une personne l’assure depuis le sol." width="853" height="1280" loading="lazy">
+              <span class="cache-visuel"> (ouvrir en grand)</span>
+            </a>
+          </li>
           </ul>
         </section>
 
@@ -187,6 +204,48 @@
         </section>
       </div>
     </main>
+
+    <!-- VISIONNEUSE (ticket n° 3) : la photo en grand, par-dessus la page.
+         <dialog> + showModal() en JS : le navigateur assombrit la page derrière,
+         ferme avec la touche Échap et remet le focus sur la photo cliquée.
+         Le JS (src/js/visionneuse.js) change l'image, la légende et le compteur. -->
+    <dialog class="visionneuse" aria-label="Photos du cours en grand">
+      <!-- Fermer en premier : c'est le bouton qui reçoit le focus à l'ouverture -->
+      <button class="bouton bouton--secondaire visionneuse__fermer" type="button">
+        <!-- Icône Lucide « x » -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+        Fermer
+      </button>
+
+      <figure class="visionneuse__figure">
+        <!-- src de départ = la grande photo (un src vide n'est pas valide au W3C) -->
+        <img class="visionneuse__image" src="medias/item-1-petits-grimpeurs.webp" alt="Un enfant sur un mur d’escalade aux prises colorées" width="1280" height="720">
+        <!-- Légende de la photo, cachée (hidden) quand la photo n'en a pas -->
+        <figcaption class="visionneuse__legende">Les petits grimpeurs sur le mur des débutants.</figcaption>
+      </figure>
+
+      <!-- aria-live : le lecteur d'écran annonce « Photo 2 sur 3 » à chaque changement -->
+      <p class="visionneuse__compteur" aria-live="polite">Photo 1 sur 3</p>
+
+      <div class="visionneuse__commandes">
+        <button class="bouton bouton--secondaire visionneuse__bouton visionneuse__bouton--precedent" type="button">
+          <!-- Icône Lucide « arrow-left » (comme le carrousel) -->
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+          </svg>
+          Précédente
+        </button>
+        <button class="bouton bouton--secondaire visionneuse__bouton visionneuse__bouton--suivant" type="button">
+          Suivante
+          <!-- Icône Lucide « arrow-right » -->
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </dialog>
 
     <!-- Dernière vague, juste avant le pied de page vert foncé -->
     <svg class="vague vague--vers-inverse" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">

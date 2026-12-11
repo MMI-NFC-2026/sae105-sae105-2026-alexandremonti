@@ -1288,6 +1288,120 @@ textarea.champ__saisie {
 }
 
 
+/* 11. Visionneuse des photos (ticket n° 3, fiches cours)
+   -------------------------------------------------------------------------- */
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran
+   (ici « (ouvrir en grand) » dans le lien de chaque photo) */
+.cache-visuel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Les photos de la fiche, devenues des liens --- */
+.visionneuse__lien {
+  display: block;
+  cursor: zoom-in; /* la souris montre une loupe « + » : la photo s'agrandit */
+}
+
+/* Le contour du focus suit l'arche de la photo plutôt qu'un rectangle */
+.visionneuse__lien:focus-visible {
+  outline: none;
+}
+
+.visionneuse__lien:focus-visible img {
+  outline: 2px solid var(--texte-principal);
+  outline-offset: 4px;
+}
+
+/* --- La fenêtre en grand (<dialog>) --- */
+/* Fermée, un <dialog> est caché par le navigateur : on ne met display:flex qu'à l'ouverture */
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espace-16);
+  /* Elle prend tout l'écran (par défaut un dialog est une petite boîte centrée) */
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--espace-16) var(--marge);
+  border: 0;
+  background-color: var(--surface-inverse);
+  color: var(--texte-inverse);
+}
+
+/* ::backdrop = le fond derrière le dialog */
+.visionneuse::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+/* La page derrière ne défile plus tant que la visionneuse est ouverte */
+body:has(.visionneuse[open]) {
+  overflow: hidden;
+}
+
+/* Sur fond foncé, les boutons secondaires passent en clair */
+.visionneuse .bouton--secondaire {
+  border-color: var(--texte-inverse);
+  color: var(--texte-inverse);
+}
+
+.visionneuse .bouton--secondaire:hover {
+  background-color: var(--texte-inverse);
+  color: var(--surface-inverse);
+}
+
+.visionneuse__fermer {
+  align-self: flex-end; /* en haut à droite */
+}
+
+.visionneuse__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 0; /* la photo peut rétrécir si l'écran est bas */
+}
+
+/* La photo entière (contain), jamais plus haute que 65 % de l'écran.
+   DÉFI « NATUREL » : coins asymétriques, comme les cartes */
+.visionneuse__image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 32px 4px 32px 4px;
+}
+
+.visionneuse__legende,
+.visionneuse__compteur {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.visionneuse__commandes {
+  display: flex;
+  gap: var(--espace-8);
+}
+
+/* Les deux boutons se partagent la largeur (flex: 1) ;
+   moins de marge intérieure que les autres boutons pour tenir à 360 px */
+.visionneuse__bouton {
+  flex: 1;
+  justify-content: center;
+  padding-inline: var(--espace-12);
+}
+
+
 /* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

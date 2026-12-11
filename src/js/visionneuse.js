@@ -3,8 +3,8 @@
 // avec « Précédente », « Suivante », « Fermer » et sa légende quand elle en a une.
 //
 // Pages où on la voit :
-//   https://sae105alexandremonti.netlify.app/petits-grimpeurs.html
-//   https://sae105alexandremonti.netlify.app/technique-lecture-bloc.html
+//   https://sae105.alexandremonti.fr/petits-grimpeurs.html
+//   https://sae105.alexandremonti.fr/technique-lecture-bloc.html
 //
 // Pas de TP « visionneuse » reçu : code écrit avec Claude (IA),
 // dans le même style que mon carrousel (R112 TP3).

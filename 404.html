@@ -86,8 +86,10 @@
         <!-- RECHERCHE : role="search" annonce un formulaire de recherche aux lecteurs d'écran.
              type="search" : clavier avec une touche « Rechercher » sur mobile.
              Le placeholder n'est qu'un exemple : le vrai nom du champ est dans le label.
-             À BRANCHER : un site statique n'a pas de moteur de recherche ; action="#" en attendant. -->
-        <form class="recherche" action="#" method="get" role="search">
+             Un site statique n'a pas de moteur de recherche : le formulaire envoie la recherche
+             à DuckDuckGo, et le champ caché « sites » la limite aux pages de Dévers. -->
+        <form class="recherche" action="https://duckduckgo.com/" method="get" role="search">
+          <input type="hidden" name="sites" value="sae105alexandremonti.netlify.app">
           <p class="champ">
             <label class="champ__label" for="recherche">Rechercher sur le site</label>
             <span class="recherche__saisie">

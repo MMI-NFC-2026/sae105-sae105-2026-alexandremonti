@@ -52,11 +52,11 @@ La visionneuse des photos (ticket n° 3) est dans src/js/visionneuse.js, comme d
 - [x] Crédit de la vidéo dans mentions-legales.html (« Vidéo : [auteur, Pexels] »).
 - [x] Logos des 4 partenaires à dessiner (SVG), puis les mettre dans l-association.html avec un alt = nom du partenaire.
 - [x] Plan d’accès de contact.html : une image à fournir (en .webp avec un alt) ; pour l’instant c’est un lien OpenStreetMap.
-- [ ] Hébergement dans mentions-legales.html : vérifier que c’est bien GitHub Pages, sinon mettre le vrai hébergeur.
-- [ ] Compléter l’URL du site dans README.md dès la première mise en ligne.
+- [x] Hébergement dans mentions-legales.html : le site est sur Netlify, mentions mises à jour.
+- [x] Compléter l’URL du site dans README.md dès la première mise en ligne (https://sae105alexandremonti.netlify.app/).
 
 ### Limites connues (pas de serveur)
-- [ ] Le formulaire de contact et la recherche de la page 404 ont action="#" : sans serveur, ils n'envoient rien. À brancher sur un service (par exemple Formspree) si le site est utilisé pour de vrai.
+- [ ] Le formulaire de contact a action="#" : sans serveur, il n'envoie rien. (La recherche de la page 404 passe maintenant par DuckDuckGo, limitée au site.) À brancher sur un service (par exemple Formspree) si le site est utilisé pour de vrai.
 - [ ] Faire confirmer à la cliente : la séance d'essai à 10 € (l'accueil disait « offerte ») et le baudrier retiré de son texte (inutile en bloc).
 - [ ] La vidéo de la page L'association montre de l'escalade encordée et non du bloc, faute de vidéo libre de droits adaptée. La légende (« Une séance d’escalade ») et les sous-titres décrivent bien ce qu'on voit, donc le texte reste juste. À remplacer si je trouve une vraie vidéo de bloc.
 

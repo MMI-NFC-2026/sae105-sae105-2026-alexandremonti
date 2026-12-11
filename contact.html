@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (accents, espaces insécables du CONTENU.md) -->
+    <meta charset="utf-8">
+    <!-- Le site s'adapte à la largeur de l'écran (maquette mobile 360 px) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact — Dévers</title>
+    <meta name="description" content="Contactez Dévers, salle d’escalade associative à Grand-Charmont : séance d’essai, inscription à un cours, anniversaire ou groupe.">
+
+    <!-- Polices de la charte : Nunito (titres) et Nunito Sans (texte), depuis Google Fonts.
+         Plus tard : fichiers woff2 locaux avec @font-face, comme au R111 TP5. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+
+    <!-- Une seule feuille de style pour tout le site -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
+  </head>
+
+  <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
+    <header class="header">
+      <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
+      <a class="logo" href="index.html">
+        <!-- SVG décoratif : aria-hidden, c'est le texte « Dévers » qui donne le nom du lien -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        </svg>
+        Dévers
+      </a>
+
+      <!-- Bouton menu : ouvre le popover « menu » sans JavaScript (R112 TP2) -->
+      <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
+        <!-- Icône Lucide « menu » -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Le menu : un popover plein écran (R112 TP2) -->
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <!-- Bouton de fermeture : autofocus pour le clavier (R112 TP2) -->
+        <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
+          <!-- Icône Lucide « x » -->
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="cours.html">Les cours</a></li>
+          <li class="menu__item"><a class="menu__link" href="l-association.html">L’association</a></li>
+          <li class="menu__item"><a class="menu__link" href="contact.html" aria-current="page">Contact</a></li>
+          <li class="menu__item"><a class="menu__link" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <main id="contenu">
+      <div class="page">
+        <nav class="ariane" aria-label="Fil d’Ariane">
+          <ol class="ariane__liste">
+            <li class="ariane__item"><a href="index.html">Accueil</a></li>
+            <li class="ariane__item" aria-current="page">Contact</li>
+          </ol>
+        </nav>
+
+        <h1 class="page__titre">Contact</h1>
+        <p class="page__intro">Une question sur un cours, une séance d’essai, un anniversaire à la salle ? Écrivez-nous : nous répondons sous 48 heures.</p>
+
+        <!-- FORMULAIRE : repris du .contact-form de contact.html (R111 TP5) :
+             un p.champ par champ, label + for = id, required, autocomplete.
+             action : à brancher plus tard sur un service (Formspree, Netlify Forms…).
+             Ajouts : le bon type de champ (email, tel) pour avoir le bon clavier sur mobile,
+             un texte d'aide relié au champ par aria-describedby, la liste Objet et la case de consentement. -->
+        <form class="formulaire" action="#" method="post">
+          <p class="champ">
+            <label class="champ__label" for="contact-nom">Nom</label>
+            <input class="champ__saisie" id="contact-nom" name="nom" type="text" autocomplete="name" required>
+          </p>
+
+          <p class="champ">
+            <label class="champ__label" for="contact-courriel">Courriel</label>
+            <!-- aria-describedby : le lecteur d'écran lit aussi le texte d'aide -->
+            <input class="champ__saisie" id="contact-courriel" name="courriel" type="email" autocomplete="email" required aria-describedby="aide-courriel">
+            <span class="champ__aide" id="aide-courriel">Pour vous répondre — jamais transmis.</span>
+          </p>
+
+          <p class="champ">
+            <!-- Pas de required : le champ est facultatif, et on le dit dans le label -->
+            <label class="champ__label" for="contact-telephone">Téléphone (facultatif)</label>
+            <input class="champ__saisie" id="contact-telephone" name="telephone" type="tel" autocomplete="tel">
+          </p>
+
+          <p class="champ">
+            <label class="champ__label" for="contact-objet">Objet</label>
+            <select class="champ__saisie" id="contact-objet" name="objet" required>
+              <!-- Première option vide : avec required, le navigateur oblige à faire un choix -->
+              <option value="">Choisissez un objet</option>
+              <option value="essai">Séance d’essai</option>
+              <option value="inscription">Inscription à un cours</option>
+              <option value="anniversaire">Anniversaire ou groupe</option>
+              <option value="autre">Autre</option>
+            </select>
+          </p>
+
+          <!-- DEMANDE CLIENTE (issue #2) : 3 champs facultatifs (pas de required),
+               ajoutés aussi dans la maquette Figma -->
+
+          <!-- Âge : type="number" → clavier numérique sur mobile ;
+               min et max → le navigateur refuse un âge hors limites -->
+          <p class="champ">
+            <label class="champ__label" for="contact-age">Âge de la personne qui grimpe (facultatif)</label>
+            <input class="champ__saisie" id="contact-age" name="age" type="number" min="4" max="99" aria-describedby="aide-age">
+            <span class="champ__aide" id="aide-age">De 4 à 99 ans</span>
+          </p>
+
+          <!-- Jour souhaité : même principe que la liste Objet -->
+          <p class="champ">
+            <label class="champ__label" for="contact-jour">Jour souhaité (facultatif)</label>
+            <select class="champ__saisie" id="contact-jour" name="jour">
+              <option value="">Pas de préférence</option>
+              <option value="mercredi">Mercredi</option>
+              <option value="samedi">Samedi</option>
+              <option value="dimanche">Dimanche</option>
+            </select>
+          </p>
+
+          <!-- A déjà grimpé : boutons radio regroupés dans un fieldset.
+               La legend est lue avant « Oui » / « Non » par le lecteur d'écran.
+               Même name → on ne peut cocher qu'un seul des deux. -->
+          <fieldset class="champ champ--radios">
+            <legend class="champ__label">A déjà grimpé ? (facultatif)</legend>
+            <p class="radios">
+              <span class="radio">
+                <input id="contact-deja-oui" name="deja_grimpe" type="radio" value="oui">
+                <label for="contact-deja-oui">Oui</label>
+              </span>
+              <span class="radio">
+                <input id="contact-deja-non" name="deja_grimpe" type="radio" value="non">
+                <label for="contact-deja-non">Non</label>
+              </span>
+            </p>
+          </fieldset>
+
+          <p class="champ">
+            <label class="champ__label" for="contact-message">Message</label>
+            <textarea class="champ__saisie" id="contact-message" name="message" rows="5" required></textarea>
+          </p>
+
+          <!-- Case à cocher : le label est APRÈS la case, et cliquer sur le texte coche la case -->
+          <p class="champ champ--case">
+            <input id="contact-consentement" name="consentement" type="checkbox" required>
+            <label for="contact-consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+          </p>
+
+          <p>
+            <button class="bouton" type="submit">
+              Envoyer le message
+              <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+            </button>
+          </p>
+        </form>
+
+        <!-- DEMANDE CLIENTE (issue #2) : infos sur la séance d'essai, sous le formulaire.
+             « baudrier » retiré du texte de la cliente : en bloc, on grimpe sans corde ni baudrier
+             (au-dessus de tapis). À confirmer avec la cliente.
+             &nbsp; = espace insécable : pas de retour à la ligne dans « 1 h 30 », « 10 € », avant « : » -->
+        <p class="essai">La séance d’essai dure 1&nbsp;h&nbsp;30, chaussons fournis&nbsp;: venez en tenue de sport. Elle coûte 10&nbsp;€, déduits de l’adhésion si vous vous inscrivez.</p>
+
+        <!-- NOUS TROUVER : les coordonnées de l'association → address, en liste icône + texte -->
+        <section class="trouver">
+          <h2 class="section__titre">Nous trouver</h2>
+          <address class="coordonnees">
+            <p class="coordonnees__ligne">
+              <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10C20 14.993 14.461 20.193 12.601 21.799C12.4277 21.9293 12.2168 21.9998 12 21.9998C11.7832 21.9998 11.5723 21.9293 11.399 21.799C9.539 20.193 4 14.993 4 10C4 7.87827 4.84285 5.84344 6.34315 4.34315C7.84344 2.84285 9.87827 2 12 2C14.1217 2 16.1566 2.84285 17.6569 4.34315C19.1571 5.84344 20 7.87827 20 10ZM15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z"/>
+              </svg>
+              18 rue de la Halle, 25200 Grand-Charmont
+            </p>
+            <p class="coordonnees__ligne">
+              <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6V12L16 14M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/>
+              </svg>
+              du lundi au vendredi, 17 h – 22 h · samedi et dimanche, 10 h – 19 h
+            </p>
+            <p class="coordonnees__ligne">
+              <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 7L13.009 12.727C12.7039 12.9042 12.3573 12.9976 12.0045 12.9976C11.6517 12.9976 11.3051 12.9042 11 12.727L2 7M4 4H20C21.1046 4 22 4.89543 22 6V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V6C2 4.89543 2.89543 4 4 4Z"/>
+              </svg>
+              <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>
+            </p>
+            <p class="coordonnees__ligne">
+              <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13.832 16.568C14.0385 16.6628 14.2712 16.6845 14.4917 16.6294C14.7122 16.5744 14.9073 16.4458 15.045 16.265L15.4 15.8C15.5863 15.5516 15.8279 15.35 16.1056 15.2111C16.3833 15.0723 16.6895 15 17 15H20C20.5304 15 21.0391 15.2107 21.4142 15.5858C21.7893 15.9609 22 16.4696 22 17V20C22 20.5304 21.7893 21.0391 21.4142 21.4142C21.0391 21.7893 20.5304 22 20 22C15.2261 22 10.6477 20.1036 7.27208 16.7279C3.89642 13.3523 2 8.7739 2 4C2 3.46957 2.21071 2.96086 2.58579 2.58579C2.96086 2.21071 3.46957 2 4 2H7C7.53043 2 8.03914 2.21071 8.41421 2.58579C8.78929 2.96086 9 3.46957 9 4V7C9 7.31049 8.92771 7.61672 8.78885 7.89443C8.65 8.17214 8.44839 8.41371 8.2 8.6L7.732 8.951C7.54842 9.09118 7.41902 9.29059 7.36579 9.51535C7.31256 9.74012 7.33878 9.97638 7.44 10.184C8.80668 12.9599 11.0544 15.2048 13.832 16.568Z"/>
+              </svg>
+              <a href="tel:+33353010077">03 53 01 00 77</a>
+            </p>
+          </address>
+
+          <!-- PLAN D'ACCÈS : image de carte (comme la map.avif du R111 TP5) dans une figure + légende.
+               L'adresse du kit est fictive : la carte montre le centre de Grand-Charmont.
+               alt : ce que la carte apprend (où c'est), pas « une carte ».
+               Crédit obligatoire d'OpenStreetMap : écrit sur l'image et dans les mentions légales. -->
+          <figure class="plan">
+            <img class="plan__image" src="medias/plan-acces.webp" alt="Plan du centre de Grand-Charmont, autour de la rue Pierre Curie, près de la mairie et du temple." width="539" height="444" loading="lazy">
+            <figcaption class="plan__legende">Centre de Grand-Charmont (l’adresse de la salle est fictive). <a href="https://www.openstreetmap.org/search?query=Grand-Charmont">Voir la carte sur OpenStreetMap</a></figcaption>
+          </figure>
+        </section>
+      </div>
+    </main>
+
+    <!-- Dernière vague, juste avant le pied de page vert foncé -->
+    <svg class="vague vague--vers-inverse" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 C60 0 120 28 180 14 S300 0 360 14 V28 H0 Z" fill="currentColor"/>
+    </svg>
+
+    <!-- ================= PIED DE PAGE (le même sur toutes les pages) ================= -->
+    <footer class="pied">
+      <p class="pied__logo">
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        </svg>
+        Dévers
+      </p>
+
+      <!-- address : les coordonnées de l'association -->
+      <address class="pied__adresse">
+        <div class="pied__lieu">
+          <p><strong>Salle d’escalade associative</strong></p>
+          <p>18 rue de la Halle, 25200 Grand-Charmont</p>
+          <p>du lundi au vendredi, 17 h – 22 h · samedi et dimanche, 10 h – 19 h</p>
+        </div>
+        <div class="pied__contacts">
+          <p class="pied__contact">
+            <!-- Icône Lucide « mail » -->
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>
+          </p>
+          <p class="pied__contact">
+            <!-- Icône Lucide « phone » -->
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+33353010077">03 53 01 00 77</a>
+          </p>
+        </div>
+      </address>
+
+      <!-- Deuxième navigation : un nom différent du menu pour les lecteurs d'écran -->
+      <nav class="pied__nav" aria-label="Liens du pied de page">
+        <ul class="pied__liens">
+          <li><a href="cours.html">Les cours</a></li>
+          <li><a href="l-association.html">L’association</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied__copyright">© 2027 Dévers — association loi 1901</p>
+    </footer>
+  </body>
+</html>

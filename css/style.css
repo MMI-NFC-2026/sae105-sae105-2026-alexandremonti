@@ -1,0 +1,1422 @@
+/* ==========================================================================
+   Dévers — feuille de style unique (SAÉ 105, charte « Naturel »)
+   Du général au particulier : 1. variables · 2. bases · 3. blocs · 4. pages intérieures
+   ========================================================================== */
+
+
+/* 1. Variables — relevées dans la maquette Figma, nommées par rôle (R111 TP5)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs */
+  --surface-principale: #f4f1e8;   /* fond beige de la page */
+  --surface-secondaire: #e4e7d4;   /* fond vert clair (section des cours) */
+  --surface-inverse: #233428;      /* fond vert foncé (témoignage, pied de page) */
+  --texte-principal: #1d2a20;
+  --texte-secondaire: #4f5b4c;
+  --texte-inverse: #d8e5c0;        /* aussi le fond des étiquettes */
+  --accent: #3b6637;               /* boutons */
+  --bordure-decorative: #c8ccb2;   /* contour des cartes, bas de l'en-tête */
+  --bordure-inverse: #f5ede3;      /* trait sur fond foncé */
+
+  /* Polices */
+  --police-titre: "Nunito", system-ui, sans-serif;
+  --police-texte: "Nunito Sans", system-ui, sans-serif;
+
+  /* Tailles de texte (Figma : 14 · 17 · 20 · 24 · 29 · 35 px) */
+  --texte-14: 0.875rem;
+  --texte-17: 1.0625rem;
+  --texte-20: 1.25rem;
+  --texte-24: 1.5rem;
+  --texte-29: 1.8125rem;
+  --texte-35: 2.1875rem;
+
+  /* Espacements (Figma : 4 · 8 · 12 · 16 · 24 · 40 · 64 px) */
+  --espace-4: 0.25rem;
+  --espace-8: 0.5rem;
+  --espace-12: 0.75rem;
+  --espace-16: 1rem;
+  --espace-24: 1.5rem;
+  --espace-40: 2.5rem;
+  --espace-64: 4rem;
+
+  /* Marges sur les côtés : 24 px sur mobile, puis le contenu reste
+     centré et ne dépasse pas 40rem (640 px) sur grand écran */
+  --marge: max(var(--espace-24), (100% - 40rem) / 2);
+
+  --cible: 48px;    /* hauteur des boutons (minimum conseillé : 44 px) */
+  --pilule: 999px;  /* rayon des formes en pilule */
+  --duree: 0.3s;
+}
+
+
+/* 2. Bases
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--texte-17);
+  line-height: 1.55;
+  color: var(--texte-principal);
+  background-color: var(--surface-principale);
+  overflow-wrap: break-word; /* zoom 200 % : un mot trop long se coupe au lieu de déborder */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Les espaces entre les blocs sont gérés par gap (Flexbox) : on enlève les marges */
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Contour bien visible au clavier (R111 TP5) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Lien d'évitement « Aller au contenu » : hors de l'écran,
+   il redescend quand on l'atteint avec Tab (focus) */
+.evitement {
+  position: absolute;
+  top: var(--espace-8);
+  left: var(--espace-8);
+  z-index: 10;
+  padding: var(--espace-12) var(--espace-16);
+  border-radius: var(--espace-8);
+  background-color: var(--texte-principal);
+  color: var(--surface-principale);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.evitement:focus {
+  transform: translateY(0);
+}
+
+/* Les icônes Lucide ne rétrécissent jamais dans un conteneur flex */
+.icone {
+  flex-shrink: 0;
+}
+
+
+/* 3. Blocs — dans l'ordre de la page
+   -------------------------------------------------------------------------- */
+
+/* --- En-tête --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  padding-inline: var(--marge);
+  border-bottom: 1px solid var(--bordure-decorative);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--texte-20);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+/* Bouton menu et bouton fermer : carré de 48 px, sans fond ni bordure */
+.burger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--cible);
+  height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pilule);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Dans l'en-tête, le bouton menu se décale de 12 px vers la droite :
+   l'icône s'aligne alors à 24 px du bord, comme dans la maquette */
+.header .burger {
+  margin-right: calc(-1 * var(--espace-12));
+}
+
+.burger:hover {
+  background-color: var(--surface-secondaire);
+}
+
+/* --- Menu popover plein écran (R112 TP2) --- */
+.menu {
+  width: 100%;
+  height: 100%;
+  padding: var(--espace-8) var(--espace-12) var(--espace-40) var(--espace-24);
+  border: 0;
+  background-color: var(--surface-principale);
+  color: var(--texte-principal);
+
+  /* Transparent par défaut, apparition en 400 ms (R112 TP2) */
+  opacity: 0;
+  transition: 400ms allow-discrete;
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-40);
+  opacity: 1;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* Empêche la page de défiler quand le menu est ouvert (R112 TP2) */
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+
+/* Le bouton fermer reste en haut à droite */
+.menu__close {
+  align-self: flex-end;
+}
+
+/* La croix tourne de 90° quand on passe la souris dessus
+   (ou qu'on l'atteint au clavier avec Tab), et revient quand on part.
+   La transition est sur le bouton lui-même : elle joue dans les deux sens. */
+.burger--close {
+  transition: transform 400ms;
+}
+
+.burger--close:hover,
+.burger--close:focus-visible {
+  transform: rotate(90deg);
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: 0;
+  list-style: none;
+}
+
+.menu__link {
+  font-family: var(--police-titre);
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+/* --- Étiquette (pilule vert pâle) --- */
+.etiquette {
+  align-self: flex-start; /* ne s'étire pas sur toute la largeur dans un conteneur flex */
+  padding: var(--espace-4) var(--espace-12);
+  border-radius: var(--pilule);
+  background-color: var(--texte-inverse);
+  font-size: var(--texte-14);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* --- Boutons-liens en pilule --- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: var(--cible);
+  padding: var(--espace-12) var(--espace-24);
+  border: 0;           /* utile quand .bouton est un <button> (filtres, 404) */
+  border-radius: var(--pilule);
+  background-color: var(--accent);
+  color: var(--surface-principale);
+  font: inherit;       /* un <button> n'hérite pas de la police du site */
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--duree);
+}
+
+.bouton:hover {
+  background-color: var(--texte-principal);
+  text-decoration: none;
+}
+
+/* Variante à contour (« Les 6 cours ») */
+.bouton--secondaire {
+  border: 2px solid var(--texte-principal);
+  background-color: transparent;
+  color: var(--texte-principal);
+}
+
+.bouton--secondaire:hover {
+  background-color: var(--texte-principal);
+  color: var(--surface-principale);
+}
+
+/* --- Accroche --- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-40) var(--marge) var(--espace-64);
+}
+
+.hero__titre {
+  font-size: var(--texte-35);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__texte {
+  font-size: var(--texte-20);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* DÉFI « NATUREL » : l'image en arche.
+   Haut très arrondi (156 px = moitié de 312 px, la largeur de l'image
+   dans la maquette), bas presque droit (8 px). */
+.hero__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;  /* 312 × 208 dans la maquette */
+  object-fit: cover;    /* la photo remplit la forme sans être déformée */
+  border-radius: 156px 156px 8px 8px;
+}
+
+/* --- Séparateurs ondulés (SVG en ligne) ---
+   background-color = couleur de la section du dessus,
+   color = couleur de la vague (celle de la section du dessous),
+   reprise dans le SVG grâce à fill="currentColor". */
+.vague {
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+
+.vague--vers-secondaire {
+  background-color: var(--surface-principale);
+  color: var(--surface-secondaire);
+}
+
+.vague--vers-principale {
+  background-color: var(--surface-secondaire);
+  color: var(--surface-principale);
+}
+
+.vague--vers-inverse {
+  background-color: var(--surface-principale);
+  color: var(--surface-inverse);
+}
+
+.vague--sortie-inverse {
+  background-color: var(--surface-inverse);
+  color: var(--surface-principale);
+}
+
+/* --- Sections --- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-64) var(--marge);
+}
+
+/* Section « Adhérer » : éléments plus rapprochés (16 px dans la maquette) */
+.section--serree {
+  gap: var(--espace-16);
+}
+
+.section--secondaire {
+  background-color: var(--surface-secondaire);
+}
+
+.section__titre {
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* --- Cartes des cours (comme les « work » du R111, avec Flexbox) --- */
+.cartes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Carrousel des cours de l'accueil (repris de mon R112 TP3) ---
+   Comme .carousel__container du TP : les cartes côte à côte en flex,
+   défilement horizontal, et chaque carte « s'aimante » au bord (scroll-snap). */
+.cartes--carrousel {
+  flex-direction: row;
+  overflow-x: auto;                /* TP3 : scroll ; auto = barre seulement si besoin */
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--espace-16); /* place pour la barre de défilement */
+}
+
+/* Chaque carte prend 85 % de la largeur : on voit le bord de la suivante,
+   ça montre qu'il y a d'autres cartes à faire glisser */
+.cartes--carrousel > li {
+  display: flex;            /* toutes les cartes ont la même hauteur */
+  flex: 0 0 85%;            /* TP3 : flex: 1 0 70% */
+  scroll-snap-align: start;
+}
+
+.cartes--carrousel .carte {
+  flex: 1;
+}
+
+/* Boutons Précédent / Suivant : un à gauche, un à droite (comme dans Figma).
+   Le TP3 avait « margin: 16px0 » (coquille) : ici l'espace vient du gap de la section. */
+.carrousel__commandes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-8);
+}
+
+/* Boutons un peu plus étroits que .bouton : 16 px sur les côtés, comme dans Figma */
+.carrousel__bouton {
+  padding-inline: var(--espace-16);
+}
+
+/* Sans cette règle, display: flex l'emporterait sur l'attribut hidden */
+.carrousel__commandes[hidden] {
+  display: none;
+}
+
+/* Bouton grisé quand on est déjà au début ou à la fin */
+.carrousel__bouton[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.carrousel__bouton[aria-disabled="true"]:hover {
+  background-color: transparent;
+  color: var(--texte-principal);
+}
+
+/* DÉFI « NATUREL » : coins asymétriques.
+   Ordre : haut-gauche, haut-droite, bas-droite, bas-gauche.
+   Deux coins très arrondis (32 px) en diagonale, deux presque droits (4 px). */
+.carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* l'image suit les coins arrondis */
+  border: 1px solid var(--bordure-decorative);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-principale);
+}
+
+.carte__image {
+  width: 100%;
+  height: 176px;
+  object-fit: cover;
+}
+
+.carte__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  padding: var(--espace-16) var(--espace-16) var(--espace-24);
+}
+
+.carte__titre {
+  font-size: var(--texte-20);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.carte__titre a {
+  text-decoration: none;
+}
+
+.carte__titre a:hover {
+  text-decoration: underline;
+}
+
+/* Lignes « horloge » et « groupe » : icône + texte côte à côte */
+.carte__info {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Étapes « Votre première séance » ---
+   On garde la vraie liste numérotée (ol) mais on dessine nous-mêmes
+   les numéros avec un compteur CSS, pour les avoir gros et verts. */
+.etapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;          /* le compteur repart à 0 */
+}
+
+.etape {
+  display: flex;
+  gap: var(--espace-16);
+  counter-increment: etape;      /* +1 à chaque étape */
+}
+
+.etape::before {
+  content: counter(etape);       /* affiche 1, 2, 3 */
+  flex-shrink: 0;
+  width: 32px;
+  font-family: var(--police-titre);
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.etape__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.etape__titre {
+  font-size: var(--texte-20);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.etape__texte {
+  color: var(--texte-secondaire);
+}
+
+/* --- Témoignage (fond vert foncé) --- */
+.temoignage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-64) var(--marge);
+  background-color: var(--surface-inverse);
+  color: var(--surface-principale);
+}
+
+.temoignage__citation {
+  font-family: var(--police-titre);
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.temoignage__auteur {
+  font-weight: 700;
+  color: var(--texte-inverse);
+}
+
+/* --- Pied de page --- */
+.pied {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-64) var(--marge) var(--espace-40);
+  background-color: var(--surface-inverse);
+  color: var(--surface-principale);
+}
+
+.pied__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  font-family: var(--police-titre);
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pied__adresse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  font-style: normal; /* address est en italique par défaut */
+}
+
+.pied__lieu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.pied__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+.pied__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+}
+
+.pied__contact a,
+.pied__liens a {
+  text-decoration: none;
+}
+
+.pied__contact a:hover,
+.pied__liens a:hover {
+  text-decoration: underline;
+}
+
+/* Le trait clair au-dessus des liens */
+.pied__nav {
+  padding-top: var(--espace-24);
+  border-top: 1px solid var(--bordure-inverse);
+}
+
+.pied__liens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque lien fait au moins 44 px de haut : facile à toucher au doigt */
+.pied__liens a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pied__copyright {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-inverse);
+}
+
+
+/* 4. Styles communs aux pages intérieures (étape 3)
+   -------------------------------------------------------------------------- */
+
+/* --- Page courante : soulignée dans le menu et le pied de page ---
+   aria-current="page" sert au lecteur d'écran ET de sélecteur CSS :
+   le repère visuel et l'information accessible restent toujours ensemble. */
+.menu__link[aria-current="page"],
+.pied__liens a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* --- Conteneur des pages intérieures (même colonne que l'accueil) --- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: var(--espace-16) var(--marge) var(--espace-64); /* Figma : 16 en haut, 64 en bas */
+}
+
+/* --- Fil d'Ariane : Accueil › Cours › Petits grimpeurs --- */
+.ariane__liste {
+  display: flex;
+  flex-wrap: wrap;  /* passe à la ligne au zoom 200 % */
+  gap: var(--espace-8);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* Le séparateur « / » est décoratif : dessiné en CSS, pas dans le HTML */
+.ariane__item + .ariane__item::before {
+  content: "/";
+  margin-right: var(--espace-8);
+}
+
+/* --- Titre et chapeau de page --- */
+.page__titre {
+  font-size: var(--texte-35);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em; /* -2 % dans Figma */
+}
+
+.page__intro {
+  font-size: var(--texte-20);
+  line-height: 1.45;
+}
+
+/* --- Champs de formulaire (d'après le .field du R111 TP5) --- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.champ__label {
+  font-weight: 700;
+}
+
+/* Hauteur 48 px (cible tactile) et bordure contrastée (au moins 3:1 sur le fond) */
+.champ__saisie {
+  min-height: var(--cible);
+  padding: var(--espace-12) var(--espace-16);
+  border: 1.5px solid var(--texte-secondaire); /* Figma : 1,5 px, contraste 6:1 sur le fond */
+  border-radius: var(--espace-8);
+  background-color: var(--surface-principale);
+  color: var(--texte-principal);
+  font: inherit; /* les champs n'héritent pas de la police par défaut */
+}
+
+.champ__saisie:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.champ__aide {
+  font-size: var(--texte-14);
+  color: var(--texte-secondaire);
+}
+
+/* Variante case à cocher : la case à gauche, le texte à droite */
+.champ--case {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+
+.champ--case input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+
+/* 5. Page « Les cours »
+   -------------------------------------------------------------------------- */
+
+/* --- Filtres (formulaire .filter du R111 TP5, en Flexbox) ---
+   DÉFI « NATUREL » : mêmes coins asymétriques que les cartes. */
+.filtres {
+  padding: var(--espace-16);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+}
+
+/* Le fieldset a une bordure et des marges par défaut : on les enlève */
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* float + width : la légende devient un élément normal du flex,
+   donc le gap s'applique aussi sous elle */
+.filtres__titre {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 700;
+}
+
+.filtres .bouton {
+  align-self: flex-start; /* le bouton garde sa largeur, il ne s'étire pas */
+}
+
+/* --- Nombre de cours --- */
+.compteur {
+  font-weight: 700;
+}
+
+/* Filtres SANS JavaScript (annotation de la maquette) : :has() regarde
+   quelle option est choisie, et on cache les cartes qui ne correspondent pas.
+   [data-public~="enfants"] = l'attribut contient le mot « enfants ». */
+main:has(#public option[value="enfants"]:checked) .cartes__item:not([data-public~="enfants"]),
+main:has(#public option[value="ados"]:checked) .cartes__item:not([data-public~="ados"]),
+main:has(#public option[value="adultes"]:checked) .cartes__item:not([data-public~="adultes"]),
+main:has(#public option[value="familles"]:checked) .cartes__item:not([data-public~="familles"]),
+main:has(#niveau option[value="decouverte"]:checked) .cartes__item:not([data-niveau="decouverte"]),
+main:has(#niveau option[value="progression"]:checked) .cartes__item:not([data-niveau="progression"]),
+main:has(#niveau option[value="perfectionnement"]:checked) .cartes__item:not([data-niveau="perfectionnement"]) {
+  display: none;
+}
+
+
+/* 6. Fiches cours (petits-grimpeurs.html, technique-lecture-bloc.html)
+   -------------------------------------------------------------------------- */
+
+/* Dans Figma, les blocs d'une fiche sont espacés de 40 px (24 px sur les autres pages) */
+.fiche {
+  gap: var(--espace-40);
+}
+
+.fiche__entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+.fiche .page__intro {
+  color: var(--texte-secondaire);
+}
+
+/* --- Photo + légende --- */
+.fiche__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* DÉFI « NATUREL » : la même arche que l'image de l'accueil */
+.fiche__image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 156px 156px 8px 8px;
+}
+
+.fiche__legende {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Infos pratiques : liste dl (comme le .project-meta du R111 TP5) ---
+   DÉFI « NATUREL » : coins asymétriques, comme les cartes */
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  margin: 0;
+  padding: var(--espace-24);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+  font-weight: 700;
+}
+
+.infos__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.infos__terme {
+  font-size: var(--texte-14);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--texte-secondaire);
+}
+
+.infos__valeur {
+  margin: 0; /* le dd a une marge à gauche par défaut */
+}
+
+/* --- Accordéon (R112 TP4) : details + summary --- */
+.accordeon {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--bordure-decorative);
+}
+
+.accordeon__bloc {
+  border-bottom: 1px solid var(--bordure-decorative);
+}
+
+/* Le summary devient une ligne Flexbox : titre à gauche, signe à droite.
+   display: flex enlève aussi le petit triangle par défaut */
+.accordeon__titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-16);
+  min-height: var(--cible);
+  padding-block: var(--espace-16);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Safari garde son triangle : on le cache aussi */
+.accordeon__titre::-webkit-details-marker {
+  display: none;
+}
+
+.accordeon__titre h2 {
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Signe « + » dessiné en CSS : il tourne en « × » quand le bloc est ouvert */
+.accordeon__titre::after {
+  content: "+";
+  flex-shrink: 0;
+  font-family: var(--police-titre);
+  font-size: var(--texte-29);
+  line-height: 1;
+  transition: transform var(--duree);
+}
+
+.accordeon__bloc[open] .accordeon__titre::after {
+  transform: rotate(45deg);
+}
+
+/* Le summary se prend au clavier (Tab) : contour visible comme les liens */
+.accordeon__titre:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Contenu du bloc ouvert */
+.accordeon__bloc > :not(summary) {
+  padding-bottom: var(--espace-24);
+}
+
+/* --- Liste à coches --- */
+.coches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding-left: 0;
+  list-style: none;
+}
+
+.coches__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-12);
+}
+
+/* --- Galerie « En images » et « Un autre cours ? » --- */
+.galerie,
+.autre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+
+.galerie__liste {
+  display: flex;
+  gap: var(--espace-8);
+  padding: 0;
+  list-style: none;
+}
+
+.galerie__liste li {
+  flex: 1; /* les deux photos se partagent la largeur */
+}
+
+/* DÉFI « NATUREL » : petites arches (76 px = moitié de 152 px) */
+.galerie__image {
+  width: 100%;
+  height: 152px;
+  object-fit: cover;
+  border-radius: 76px 76px 8px 8px;
+}
+
+
+/* 7. Page « Contact »
+   -------------------------------------------------------------------------- */
+
+/* --- Formulaire (le .contact-form du R111 TP5, en Flexbox) --- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* Zone de message : 132 px de haut comme dans Figma,
+   et on ne peut l'agrandir qu'en hauteur (pas casser la mise en page) */
+textarea.champ__saisie {
+  min-height: 132px;
+  resize: vertical;
+}
+
+/* Texte de consentement : plus petit et gris, comme dans la maquette */
+.champ--case label {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Demande cliente (issue #2) : boutons radio « A déjà grimpé » --- */
+/* fieldset et legend ont une bordure, des marges et un padding par défaut : on les retire */
+.champ--radios {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.champ--radios legend {
+  padding: 0;
+  margin-bottom: var(--espace-8); /* le gap ne s'applique pas à la legend */
+}
+
+/* Oui et Non côte à côte, 32 px d'écart comme dans Figma */
+.radios {
+  display: flex;
+  gap: 2rem;
+}
+
+/* Chaque choix fait 48 px de haut : cible tactile facile à toucher */
+.radio {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  min-height: var(--cible);
+}
+
+/* Rond de 24 px, couleur d'accent quand il est coché (comme la case de consentement) */
+.radio input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* --- Texte sur la séance d'essai, sous le formulaire --- */
+.essai {
+  line-height: 1.45;
+}
+
+/* --- Nous trouver --- */
+.trouver {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  font-style: normal; /* address est en italique par défaut */
+}
+
+.coordonnees__ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-8);
+}
+
+/* L'icône (16 px) se centre sur la première ligne de texte (26 px) */
+.coordonnees__ligne .icone {
+  margin-top: 5px;
+}
+
+/* --- Plan d'accès : image + légende --- */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* DÉFI « NATUREL » : coins asymétriques, comme dans Figma */
+.plan__image {
+  width: 100%;
+  height: auto;
+  border-radius: 32px 4px 32px 4px;
+}
+
+.plan__legende {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+
+/* 8. Page « L'association »
+   -------------------------------------------------------------------------- */
+
+/* --- Vidéo (figure + video, comme work.html du R111 TP5) --- */
+.video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+/* DÉFI « NATUREL » : coins asymétriques.
+   aspect-ratio garde le format 16/9 sur tous les écrans */
+.video__lecteur {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Plus d'aspect-ratio 16/9 ni d'object-fit : la vidéo est en 1280 × 676,
+     on garde ses vraies proportions (width/height du HTML) pour ne rien couper */
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+}
+
+.video__legende {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Sections de la page : titre + contenu espacés de 24 px --- */
+.histoire,
+.equipe,
+.partenaires {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+}
+
+/* --- Citation (même structure que le témoignage de l'accueil) ---
+   DÉFI « NATUREL » : coins asymétriques */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  padding: var(--espace-24);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+}
+
+.citation__texte {
+  font-family: var(--police-titre);
+  font-size: var(--texte-24);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.citation__auteur {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- L'équipe --- */
+.equipe__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-24);
+  padding: 0;
+  list-style: none;
+}
+
+.membre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.membre__nom {
+  font-weight: 700;
+}
+
+.membre__role {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Partenaires : 2 par ligne --- */
+.partenaires__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+  padding: 0;
+  list-style: none;
+}
+
+/* calc : la moitié de la largeur, moins la moitié du gap (12 / 2 = 6 px).
+   DÉFI « NATUREL » : coins asymétriques */
+.partenaire {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 calc(50% - 6px);
+  min-height: 72px;
+  padding: var(--espace-8) var(--espace-12);
+  border-radius: 32px 4px 32px 4px;
+  background-color: var(--surface-secondaire);
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+  text-align: center;
+}
+
+/* Le logo ne dépasse jamais de sa case */
+.partenaire img {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+}
+
+
+/* 9. Page « Mentions légales » (page « pauvre » : du texte seulement)
+   -------------------------------------------------------------------------- */
+
+/* Chaque rubrique : titre + paragraphes espacés de 12 px (Figma) */
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Même style que les h2 des sections (Titre/2 dans Figma) */
+.legal__titre {
+  font-size: var(--texte-29);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Liste des crédits photo : petites puces, un peu en retrait */
+.legal__credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  padding-left: var(--espace-24);
+  font-size: var(--texte-14);
+  line-height: 1.45;
+}
+
+
+/* 10. Page 404
+   -------------------------------------------------------------------------- */
+
+/* Modificateur BEM de .page : 40 px en haut au lieu de 16 (Figma) */
+.page--erreur {
+  padding-top: var(--espace-40);
+}
+
+.erreur__entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* Sur-titre vert « Erreur 404 » (même texte que les étiquettes, sans le fond) */
+.surtitre {
+  font-size: var(--texte-14);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* Ici le texte est en taille normale (17 px), pas en chapeau de 20 px */
+.page--erreur .page__intro {
+  font-size: var(--texte-17);
+  line-height: 1.55;
+}
+
+/* --- Formulaire de recherche --- */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-12);
+}
+
+/* La loupe est posée DANS le champ :
+   le span est le repère (relative), l'icône est placée dessus (absolute) */
+.recherche__saisie {
+  position: relative;
+  display: block;
+}
+
+.recherche__saisie .icone {
+  position: absolute;
+  top: 50%;
+  left: var(--espace-12);
+  transform: translateY(-50%); /* centrée en hauteur */
+  pointer-events: none;        /* un clic sur la loupe va quand même dans le champ */
+}
+
+/* Place pour la loupe : 12 + 24 + 8 = 44 px à gauche */
+.recherche__saisie .champ__saisie {
+  width: 100%;
+  padding-left: 44px;
+}
+
+.recherche__saisie .champ__saisie::placeholder {
+  font-size: var(--texte-14);
+  color: var(--texte-secondaire);
+}
+
+
+/* 11. Visionneuse des photos (ticket n° 3, fiches cours)
+   -------------------------------------------------------------------------- */
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran
+   (ici « (ouvrir en grand) » dans le lien de chaque photo) */
+.cache-visuel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Les photos de la fiche, devenues des liens --- */
+.visionneuse__lien {
+  display: block;
+  cursor: zoom-in; /* la souris montre une loupe « + » : la photo s'agrandit */
+}
+
+/* Le contour du focus suit l'arche de la photo plutôt qu'un rectangle */
+.visionneuse__lien:focus-visible {
+  outline: none;
+}
+
+.visionneuse__lien:focus-visible img {
+  outline: 2px solid var(--texte-principal);
+  outline-offset: 4px;
+}
+
+/* --- La fenêtre en grand (<dialog>) --- */
+/* Fermée, un <dialog> est caché par le navigateur : on ne met display:flex qu'à l'ouverture */
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espace-16);
+  /* Elle prend tout l'écran (par défaut un dialog est une petite boîte centrée) */
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--espace-16) var(--marge);
+  border: 0;
+  background-color: var(--surface-inverse);
+  color: var(--texte-inverse);
+}
+
+/* ::backdrop = le fond derrière le dialog */
+.visionneuse::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+/* La page derrière ne défile plus tant que la visionneuse est ouverte */
+body:has(.visionneuse[open]) {
+  overflow: hidden;
+}
+
+/* Sur fond foncé, les boutons secondaires passent en clair */
+.visionneuse .bouton--secondaire {
+  border-color: var(--texte-inverse);
+  color: var(--texte-inverse);
+}
+
+.visionneuse .bouton--secondaire:hover {
+  background-color: var(--texte-inverse);
+  color: var(--surface-inverse);
+}
+
+.visionneuse__fermer {
+  align-self: flex-end; /* en haut à droite */
+}
+
+.visionneuse__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-8);
+  min-height: 0; /* la photo peut rétrécir si l'écran est bas */
+}
+
+/* La photo entière (contain), jamais plus haute que 65 % de l'écran.
+   DÉFI « NATUREL » : coins asymétriques, comme les cartes */
+.visionneuse__image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 32px 4px 32px 4px;
+}
+
+.visionneuse__legende,
+.visionneuse__compteur {
+  font-size: var(--texte-14);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.visionneuse__commandes {
+  display: flex;
+  gap: var(--espace-8);
+}
+
+/* Les deux boutons se partagent la largeur (flex: 1) ;
+   moins de marge intérieure que les autres boutons pour tenir à 360 px */
+.visionneuse__bouton {
+  flex: 1;
+  justify-content: center;
+  padding-inline: var(--espace-12);
+}
+
+
+/* Accessibilité : moins d'animations si l'utilisateur le demande (R112 TP2)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .bouton {
+    transition: none;
+  }
+
+  .burger--close,
+  .accordeon__titre::after {
+    transition: none;
+  }
+
+  /* Le carrousel saute directement à la carte, sans glisser */
+  .cartes--carrousel {
+    scroll-behavior: auto;
+  }
+}

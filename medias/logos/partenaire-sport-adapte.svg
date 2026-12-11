@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="64" viewBox="0 0 140 64" role="img">
+  <!-- Logo fictif du partenaire « Ensemble Sport Adapté » (SAÉ 105).
+       Forme : icône Lucide « soleil » (licence ISC), reprise de la maquette Figma. -->
+  <title>Ensemble Sport Adapté</title>
+  <path transform="translate(56 2) scale(1.1667)" d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M6.34 17.66L4.93 19.07M19.07 4.93L17.66 6.34M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" fill="none" stroke="#3B6637" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Nunito, 'Nunito Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D2A20" text-anchor="middle"><tspan x="70" y="40">Ensemble</tspan><tspan x="70" y="54">Sport Adapté</tspan></text>
+</svg>

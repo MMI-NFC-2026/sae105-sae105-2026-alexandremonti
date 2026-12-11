@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Encodage des caractères (accents, espaces insécables du CONTENU.md) -->
+    <meta charset="utf-8">
+    <!-- Le site s'adapte à la largeur de l'écran (maquette mobile 360 px) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Les cours — Dévers</title>
+    <meta name="description" content="Les 6 cours d’escalade de Dévers à Grand-Charmont, pour les enfants, les ados, les adultes et les familles, encadrés par un moniteur diplômé d’État.">
+
+    <!-- Polices de la charte : Nunito (titres) et Nunito Sans (texte), depuis Google Fonts.
+         Plus tard : fichiers woff2 locaux avec @font-face, comme au R111 TP5. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+
+    <!-- Une seule feuille de style pour tout le site -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon : l'icône de l'onglet, le triangle du logo en SVG -->
+    <link rel="icon" href="medias/favicon.svg" type="image/svg+xml">
+
+    <!-- defer : le script s'exécute une fois la page lue (filtres des cours) -->
+    <script src="src/js/script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Lien d'évitement : au clavier, le premier Tab permet de sauter l'en-tête et le menu.
+         Caché hors de l'écran, il apparaît seulement quand il a le focus. -->
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- ================= EN-TÊTE (le même sur toutes les pages) ================= -->
+    <header class="header">
+      <!-- Logo : pictogramme triangle (Lucide « triangle ») + nom. Lien vers l'accueil. -->
+      <a class="logo" href="index.html">
+        <!-- SVG décoratif : aria-hidden, c'est le texte « Dévers » qui donne le nom du lien -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        </svg>
+        Dévers
+      </a>
+
+      <!-- Bouton menu : ouvre le popover « menu » sans JavaScript (R112 TP2) -->
+      <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
+        <!-- Icône Lucide « menu » -->
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Le menu : un popover plein écran (R112 TP2) -->
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <!-- Bouton de fermeture : autofocus pour le clavier (R112 TP2) -->
+        <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
+          <!-- Icône Lucide « x » -->
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="cours.html" aria-current="page">Les cours</a></li>
+          <li class="menu__item"><a class="menu__link" href="l-association.html">L’association</a></li>
+          <li class="menu__item"><a class="menu__link" href="contact.html">Contact</a></li>
+          <li class="menu__item"><a class="menu__link" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <main id="contenu">
+      <div class="page">
+        <!-- Fil d'Ariane (même code que les mentions légales) -->
+        <nav class="ariane" aria-label="Fil d’Ariane">
+          <ol class="ariane__liste">
+            <li class="ariane__item"><a href="index.html">Accueil</a></li>
+            <li class="ariane__item" aria-current="page">Les cours</li>
+          </ol>
+        </nav>
+
+        <h1 class="page__titre">Les cours</h1>
+        <p class="page__intro">Tous les cours sont encadrés par un moniteur diplômé d’État. Le prix comprend le matériel : seuls les chaussons sont à prévoir, et ils se louent sur place.</p>
+
+        <!-- FILTRES : repris du formulaire .filter de works.html (R111 TP5).
+             Un vrai formulaire, sans JavaScript : method="get" envoie les choix
+             dans l'adresse de la page (ex. cours.html?public=enfants&niveau=tous).
+             fieldset + legend regroupent les deux listes sous un même titre. -->
+        <form class="filtres" action="cours.html" method="get">
+          <fieldset class="filtres__groupe">
+            <legend class="filtres__titre">Filtrer les cours</legend>
+
+            <!-- label + for = id : cliquer sur le texte sélectionne la liste,
+                 et le lecteur d'écran lit « Public » -->
+            <p class="champ">
+              <label class="champ__label" for="public">Public</label>
+              <select class="champ__saisie" id="public" name="public">
+                <option value="tous">Tous</option>
+                <option value="enfants">Enfants</option>
+                <option value="ados">Ados</option>
+                <option value="adultes">Adultes</option>
+                <option value="familles">Familles</option>
+              </select>
+            </p>
+
+            <p class="champ">
+              <label class="champ__label" for="niveau">Niveau</label>
+              <select class="champ__saisie" id="niveau" name="niveau">
+                <option value="tous">Tous</option>
+                <option value="decouverte">Découverte</option>
+                <option value="progression">Progression</option>
+                <option value="perfectionnement">Perfectionnement</option>
+              </select>
+            </p>
+
+            <button class="bouton" type="submit">
+              Filtrer
+              <!-- Icône Lucide « arrow-right », comme dans la maquette -->
+              <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </fieldset>
+        </form>
+
+        <!-- aria-live="polite" : le lecteur d'écran annonce le nouveau nombre après un filtrage -->
+        <p class="compteur" aria-live="polite">6 cours cette saison</p>
+
+        <!-- Les 6 cartes : mêmes cartes que l'accueil (ul > li > article).
+             Ici le titre de la page est le h1, donc les titres des cartes sont des h2.
+             Seuls 2 cours ont une fiche dans la maquette : les 4 autres n'ont pas de lien.
+             data-public / data-niveau : les infos que le JS lit pour filtrer
+             (« ados adultes » : le cours compétition est ouvert dès 14 ans). -->
+        <ul class="cartes">
+          <li class="cartes__item" data-public="enfants" data-niveau="decouverte">
+            <article class="carte">
+              <img class="carte__image" src="medias/item-1-petits-grimpeurs.webp" alt="" width="1280" height="720">
+              <div class="carte__contenu">
+                <p class="etiquette">Découverte</p>
+                <h2 class="carte__titre"><a href="petits-grimpeurs.html">Petits grimpeurs</a></h2>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Mercredi · 14 h – 15 h 30
+                </p>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  6 à 11 ans
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="cartes__item" data-public="ados" data-niveau="progression">
+            <article class="carte">
+              <img class="carte__image" src="medias/item-2-ados-en-bloc.webp" alt="" width="1280" height="720" loading="lazy">
+              <div class="carte__contenu">
+                <p class="etiquette">Progression</p>
+                <h2 class="carte__titre">Ados en bloc</h2>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Mercredi · 16 h – 18 h
+                </p>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  12 à 17 ans
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="cartes__item" data-public="adultes" data-niveau="decouverte">
+            <article class="carte">
+              <img class="carte__image" src="medias/item-3-premiers-pas-adultes.webp" alt="" width="1280" height="853" loading="lazy">
+              <div class="carte__contenu">
+                <p class="etiquette">Découverte</p>
+                <h2 class="carte__titre">Premiers pas adultes</h2>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Mardi · 19 h – 20 h 30
+                </p>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  Adultes débutants
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="cartes__item" data-public="adultes" data-niveau="progression">
+            <article class="carte">
+              <img class="carte__image" src="medias/item-4-technique-et-lecture-de-bloc.webp" alt="" width="1280" height="853" loading="lazy">
+              <div class="carte__contenu">
+                <p class="etiquette">Progression</p>
+                <h2 class="carte__titre"><a href="technique-lecture-bloc.html">Technique et lecture de bloc</a></h2>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Jeudi · 19 h – 21 h
+                </p>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  Adultes
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="cartes__item" data-public="ados adultes" data-niveau="perfectionnement">
+            <article class="carte">
+              <img class="carte__image" src="medias/item-5-entrainement-competition.webp" alt="" width="1280" height="853" loading="lazy">
+              <div class="carte__contenu">
+                <p class="etiquette">Perfectionnement</p>
+                <h2 class="carte__titre">Entraînement compétition</h2>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Lundi · 18 h – 20 h
+                </p>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  Dès 14 ans, sur sélection
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="cartes__item" data-public="familles" data-niveau="decouverte">
+            <article class="carte">
+              <img class="carte__image" src="medias/item-6-grimpe-en-famille.webp" alt="" width="1280" height="720" loading="lazy">
+              <div class="carte__contenu">
+                <p class="etiquette">Découverte</p>
+                <h2 class="carte__titre">Grimpe en famille</h2>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                  </svg>
+                  Samedi · 10 h – 11 h 30
+                </p>
+                <p class="carte__info">
+                  <svg class="icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  Un adulte et un enfant dès 4 ans
+                </p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Dernière vague, juste avant le pied de page vert foncé -->
+    <svg class="vague vague--vers-inverse" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 C60 0 120 28 180 14 S300 0 360 14 V28 H0 Z" fill="currentColor"/>
+    </svg>
+
+    <!-- ================= PIED DE PAGE (le même sur toutes les pages) ================= -->
+    <footer class="pied">
+      <p class="pied__logo">
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        </svg>
+        Dévers
+      </p>
+
+      <!-- address : les coordonnées de l'association -->
+      <address class="pied__adresse">
+        <div class="pied__lieu">
+          <p><strong>Salle d’escalade associative</strong></p>
+          <p>18 rue de la Halle, 25200 Grand-Charmont</p>
+          <p>du lundi au vendredi, 17 h – 22 h · samedi et dimanche, 10 h – 19 h</p>
+        </div>
+        <div class="pied__contacts">
+          <p class="pied__contact">
+            <!-- Icône Lucide « mail » -->
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>
+          </p>
+          <p class="pied__contact">
+            <!-- Icône Lucide « phone » -->
+            <svg class="icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+33353010077">03 53 01 00 77</a>
+          </p>
+        </div>
+      </address>
+
+      <!-- Deuxième navigation : un nom différent du menu pour les lecteurs d'écran -->
+      <nav class="pied__nav" aria-label="Liens du pied de page">
+        <ul class="pied__liens">
+          <li><a href="cours.html" aria-current="page">Les cours</a></li>
+          <li><a href="l-association.html">L’association</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="pied__copyright">© 2027 Dévers — association loi 1901</p>
+    </footer>
+  </body>
+</html>
